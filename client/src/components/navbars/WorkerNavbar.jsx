@@ -2,10 +2,12 @@ import React from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import SwachhBharatLogo from '../gov/SwachhBharatLogo';
+import LanguageSwitcher from '../LanguageSwitcher';
 import {
   FaBroom,
   FaMapLocationDot,
   FaClock,
+  FaBuildingColumns,
   FaArrowRightFromBracket,
   FaBars,
 } from 'react-icons/fa6';
@@ -15,13 +17,14 @@ export default function WorkerNavbar({ onToggleMobile }) {
   const { user, logout } = useAuth();
 
   const links = [
-    { path: '/worker', label: 'Cleaning Tasks & Timer', icon: FaBroom },
-    { path: '/map', label: 'Facility Route Map', icon: FaMapLocationDot },
-    { path: '/staff-duty', label: 'Duty Shift Log', icon: FaClock },
+    { path: '/worker', label: 'Tasks & Timer', shortLabel: 'Tasks', icon: FaBroom, end: true },
+    { path: '/worker/centers', label: 'My Complexes', shortLabel: 'Complexes', icon: FaBuildingColumns },
+    { path: '/worker/map', label: 'Route Map', shortLabel: 'Map', icon: FaMapLocationDot },
+    { path: '/worker/history', label: 'Shift Log', shortLabel: 'History', icon: FaClock },
   ];
 
   return (
-    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-amber-200 shadow-sm w-full">
+    <header className="sticky top-0 z-[1100] bg-white/95 backdrop-blur-md border-b border-amber-200 shadow-sm w-full">
       {/* Main Worker Navbar - Guaranteed Single Line & 100% Responsive on All Devices */}
       <div className="w-full px-2.5 sm:px-5 lg:px-6 xl:px-8 py-2 sm:py-2.5 flex items-center justify-between gap-2 sm:gap-3 lg:gap-4 flex-nowrap overflow-x-hidden">
         {/* Brand */}
@@ -38,7 +41,7 @@ export default function WorkerNavbar({ onToggleMobile }) {
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-1.5">
-              <span className="text-xs sm:text-base lg:text-lg font-black tracking-tight text-slate-900 group-hover:text-amber-700 transition-colors truncate">
+              <span className="notranslate text-xs sm:text-base lg:text-lg font-black tracking-tight text-slate-900 group-hover:text-amber-700 transition-colors truncate" translate="no">
                 SANITY MANAGEMENT
               </span>
               <span className="text-[8px] sm:text-[10px] font-black uppercase bg-amber-100 text-amber-900 px-1.5 sm:px-2 py-0.5 rounded-full border border-amber-300 shrink-0">
@@ -52,15 +55,16 @@ export default function WorkerNavbar({ onToggleMobile }) {
         </div>
 
         {/* Worker Links */}
-        <nav className="hidden lg:flex items-center gap-1 bg-slate-100/90 p-1 rounded-2xl border border-slate-200 shrink-0">
+        <nav className="hidden lg:flex items-center gap-1 bg-slate-100/90 p-1 rounded-2xl border border-slate-200 min-w-0 overflow-x-auto no-scrollbar">
           {links.map((link) => {
             const Icon = link.icon;
             return (
               <NavLink
                 key={link.path}
                 to={link.path}
+                end={link.end}
                 className={({ isActive }) =>
-                  `flex items-center gap-1.5 px-2.5 xl:px-3.5 py-1.5 rounded-xl text-xs xl:text-sm font-bold transition-all whitespace-nowrap cursor-pointer ${
+                  `flex items-center gap-1.5 px-2.5 xl:px-3.5 py-1.5 rounded-xl text-xs xl:text-sm font-bold transition-all whitespace-nowrap cursor-pointer shrink-0 ${
                     isActive
                       ? 'bg-amber-600 text-white shadow-md shadow-amber-600/20'
                       : 'text-slate-600 hover:text-slate-900 hover:bg-white'
@@ -68,14 +72,17 @@ export default function WorkerNavbar({ onToggleMobile }) {
                 }
               >
                 <Icon className="w-3.5 h-3.5 shrink-0" />
-                <span>{link.label}</span>
+                <span className="hidden xl:inline">{link.label}</span>
+                <span className="xl:hidden">{link.shortLabel}</span>
               </NavLink>
             );
           })}
         </nav>
 
-        {/* Worker Profile & Sign Out */}
+        {/* Worker Profile, Translator & Sign Out */}
         <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          <LanguageSwitcher />
+
           <div className="hidden xl:block text-right">
             <span className="block text-xs sm:text-sm font-extrabold text-slate-800 leading-tight truncate max-w-[140px] 2xl:max-w-none">
               {user?.name || 'Sanitation Specialist'}

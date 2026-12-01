@@ -78,9 +78,9 @@ export default function RegisterPage() {
 
           <div className="mt-3 pt-2 border-t border-purple-100 flex items-center justify-center gap-3">
             <img
-              src="/illustrations/undraw_customer_survey.svg"
+              src="/illustrations/portal_citizen.jpg"
               alt="Citizen Registration"
-              className="h-14 w-auto object-contain"
+              className="h-16 w-auto rounded-xl object-contain mix-blend-multiply"
             />
             <img
               src="/illustrations/sanitation_cleaning.gif"
@@ -122,7 +122,7 @@ export default function RegisterPage() {
               Full Name *
             </label>
             <div className="relative">
-              <FaUser className="w-3.5 h-3.5 text-slate-400 absolute left-3.5 top-3.5" />
+              <FaUser className="w-3.5 h-3.5 text-slate-400 absolute start-3.5 top-3.5" />
               <input
                 type="text"
                 name="name"
@@ -130,7 +130,7 @@ export default function RegisterPage() {
                 value={formData.name}
                 onChange={handleChange}
                 placeholder="e.g. Aarav Patel"
-                className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:bg-white"
+                className="w-full ps-10 pe-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:bg-white"
               />
             </div>
           </div>
@@ -140,7 +140,7 @@ export default function RegisterPage() {
               Email Address *
             </label>
             <div className="relative">
-              <FaEnvelope className="w-3.5 h-3.5 text-slate-400 absolute left-3.5 top-3.5" />
+              <FaEnvelope className="w-3.5 h-3.5 text-slate-400 absolute start-3.5 top-3.5" />
               <input
                 type="email"
                 name="email"
@@ -148,7 +148,7 @@ export default function RegisterPage() {
                 value={formData.email}
                 onChange={handleChange}
                 placeholder="aarav@gmail.com"
-                className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:bg-white"
+                className="w-full ps-10 pe-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:bg-white"
               />
             </div>
           </div>
@@ -158,14 +158,14 @@ export default function RegisterPage() {
               Phone Number
             </label>
             <div className="relative">
-              <FaPhone className="w-3.5 h-3.5 text-slate-400 absolute left-3.5 top-3.5" />
+              <FaPhone className="w-3.5 h-3.5 text-slate-400 absolute start-3.5 top-3.5" />
               <input
                 type="tel"
                 name="phone"
                 value={formData.phone}
                 onChange={handleChange}
                 placeholder="+91 98765 43210"
-                className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:bg-white"
+                className="w-full ps-10 pe-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:bg-white"
               />
             </div>
           </div>
@@ -175,7 +175,7 @@ export default function RegisterPage() {
               Password *
             </label>
             <div className="relative">
-              <FaLock className="w-3.5 h-3.5 text-slate-400 absolute left-3.5 top-3.5" />
+              <FaLock className="w-3.5 h-3.5 text-slate-400 absolute start-3.5 top-3.5" />
               <input
                 type="password"
                 name="password"
@@ -183,7 +183,7 @@ export default function RegisterPage() {
                 value={formData.password}
                 onChange={handleChange}
                 placeholder="Minimum 6 characters"
-                className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:bg-white"
+                className="w-full ps-10 pe-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:bg-white"
               />
             </div>
           </div>
@@ -193,7 +193,7 @@ export default function RegisterPage() {
               Confirm Password *
             </label>
             <div className="relative">
-              <FaLock className="w-3.5 h-3.5 text-slate-400 absolute left-3.5 top-3.5" />
+              <FaLock className="w-3.5 h-3.5 text-slate-400 absolute start-3.5 top-3.5" />
               <input
                 type="password"
                 name="confirmPassword"
@@ -201,7 +201,7 @@ export default function RegisterPage() {
                 value={formData.confirmPassword}
                 onChange={handleChange}
                 placeholder="Repeat password"
-                className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:bg-white"
+                className="w-full ps-10 pe-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:bg-white"
               />
             </div>
           </div>

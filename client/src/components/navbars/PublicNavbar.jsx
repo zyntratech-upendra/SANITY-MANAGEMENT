@@ -2,6 +2,7 @@ import React from 'react';
 import { NavLink, useNavigate, Link } from 'react-router-dom';
 import SwachhBharatLogo from '../gov/SwachhBharatLogo';
 import DigitalIndiaLogo from '../gov/DigitalIndiaLogo';
+import LanguageSwitcher from '../LanguageSwitcher';
 import {
   FaRestroom,
   FaMapLocationDot,
@@ -21,7 +22,7 @@ export default function PublicNavbar({ onToggleMobile }) {
   ];
 
   return (
-    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm w-full">
+    <header className="sticky top-0 z-[1100] bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm w-full">
       {/* Main Public Navbar - Guaranteed Single Line & 100% Responsive on All Devices */}
       <div className="w-full px-2.5 sm:px-5 lg:px-6 xl:px-8 py-2 sm:py-2.5 flex items-center justify-between gap-2 sm:gap-3 lg:gap-4 flex-nowrap overflow-x-hidden">
         {/* Brand */}
@@ -38,7 +39,7 @@ export default function PublicNavbar({ onToggleMobile }) {
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-1.5">
-              <span className="text-xs sm:text-base lg:text-lg font-black tracking-tight text-slate-900 group-hover:text-emerald-700 transition-colors truncate">
+              <span className="notranslate text-xs sm:text-base lg:text-lg font-black tracking-tight text-slate-900 group-hover:text-emerald-700 transition-colors truncate" translate="no">
                 SANITY MANAGEMENT
               </span>
               <span className="text-[8px] sm:text-[10px] font-black uppercase bg-emerald-100 text-emerald-800 px-1.5 sm:px-2 py-0.5 rounded-full border border-emerald-300 shrink-0">
@@ -52,7 +53,7 @@ export default function PublicNavbar({ onToggleMobile }) {
         </div>
 
         {/* Public Desktop Links */}
-        <nav className="hidden lg:flex items-center gap-1 bg-slate-100/90 p-1 rounded-2xl border border-slate-200 shrink-0">
+        <nav className="hidden lg:flex items-center gap-1 bg-slate-100/90 p-1 rounded-2xl border border-slate-200 min-w-0 overflow-x-auto no-scrollbar">
           {links.map((link) => {
             const Icon = link.icon;
             return (
@@ -60,7 +61,7 @@ export default function PublicNavbar({ onToggleMobile }) {
                 key={link.path}
                 to={link.path}
                 className={({ isActive }) =>
-                  `flex items-center gap-1.5 px-2.5 xl:px-3.5 py-1.5 rounded-xl text-xs xl:text-sm font-bold transition-all whitespace-nowrap cursor-pointer ${
+                  `flex items-center gap-1.5 px-2.5 xl:px-3.5 py-1.5 rounded-xl text-xs xl:text-sm font-bold transition-all whitespace-nowrap cursor-pointer shrink-0 ${
                     isActive
                       ? 'bg-emerald-700 text-white shadow-md shadow-emerald-700/20'
                       : 'text-slate-600 hover:text-slate-900 hover:bg-white'
@@ -74,11 +75,13 @@ export default function PublicNavbar({ onToggleMobile }) {
           })}
         </nav>
 
-        {/* Right CTA & Mobile Toggle */}
+        {/* Right CTA, Language Translator & Mobile Toggle */}
         <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
           <div className="hidden xl:block">
             <SwachhBharatLogo className="h-7 w-auto" showSlogan={false} />
           </div>
+
+          <LanguageSwitcher />
 
           <Link
             to="/portal"

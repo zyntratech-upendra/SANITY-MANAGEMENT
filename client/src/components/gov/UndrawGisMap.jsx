@@ -11,9 +11,9 @@ export default function UndrawGisMap({
   return (
     <div className={`relative select-none flex items-center justify-center ${className}`}>
       <img
-        src="/illustrations/undraw_navigation.svg"
-        alt="Public Restrooms GIS Navigation unDraw Illustration"
-        className="h-full w-auto max-h-[140px] sm:max-h-[160px] object-contain drop-shadow-sm transition-transform duration-300 hover:scale-105"
+        src="/illustrations/gis_map_showcase.jpg"
+        alt="Public Restrooms GIS Navigation Illustration"
+        className="h-full w-auto max-h-[140px] sm:max-h-[160px] rounded-2xl object-contain mix-blend-multiply drop-shadow-sm transition-transform duration-300 hover:scale-105"
         loading="eager"
       />
     </div>

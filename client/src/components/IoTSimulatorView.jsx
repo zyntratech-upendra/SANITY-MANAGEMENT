@@ -24,9 +24,9 @@ export default function IoTSimulatorView({
     return (
       <div className="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200 text-center space-y-4 max-w-xl mx-auto my-6 animate-in fade-in duration-300">
         <img
-          src="/illustrations/undraw_local_server.svg"
-          alt="No facilities"
-          className="h-36 sm:h-44 w-auto mx-auto object-contain"
+          src="/illustrations/iot_telemetry_showcase.jpg"
+          alt="IoT Sensor Telemetry Architecture"
+          className="h-44 sm:h-52 w-auto mx-auto rounded-2xl object-contain mix-blend-multiply"
         />
         <h2 className="text-lg sm:text-xl font-black text-slate-900">No Toilet Centers Registered Yet</h2>
         <p className="text-xs sm:text-sm text-slate-500 max-w-md mx-auto leading-relaxed">
@@ -56,16 +56,16 @@ export default function IoTSimulatorView({
   return (
     <div className="space-y-6">
       {/* Top Header */}
-      <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-4">
+      <div className="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="flex h-2.5 w-2.5 relative">
+            <span className="flex h-2.5 w-2.5 relative shrink-0">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-600"></span>
             </span>
-            <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-              <Radio className="w-5 h-5 text-emerald-600" />
-              Smart Sanitation IoT Telemetry & Sensor Simulator
+            <h2 className="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+              <Radio className="w-5 h-5 text-emerald-600 shrink-0" />
+              <span>Smart Sanitation IoT Telemetry & Simulator</span>
             </h2>
           </div>
           <p className="text-xs text-slate-500 mt-1">
@@ -74,12 +74,12 @@ export default function IoTSimulatorView({
         </div>
 
         {/* Facility Target Selector */}
-        <div className="flex items-center gap-2 bg-slate-50 p-2 rounded-xl border border-slate-200">
-          <span className="text-xs text-slate-500 font-semibold">Target Facility:</span>
+        <div className="flex flex-col xs:flex-row xs:items-center gap-2 bg-slate-50 p-2 rounded-xl border border-slate-200 w-full lg:w-auto">
+          <span className="text-xs text-slate-500 font-semibold shrink-0">Target Facility:</span>
           <select
             value={selectedFacilityId}
             onChange={(e) => setSelectedFacilityId(e.target.value)}
-            className="bg-white text-slate-800 text-xs px-3 py-1.5 rounded-lg border border-slate-300 font-bold focus:outline-none focus:border-emerald-500 cursor-pointer"
+            className="w-full min-w-0 bg-white text-slate-800 text-xs px-3 py-1.5 rounded-lg border border-slate-300 font-bold focus:outline-none focus:border-emerald-500 cursor-pointer"
           >
             {facilities.map((f) => (
               <option key={f._id} value={f._id}>
@@ -92,10 +92,10 @@ export default function IoTSimulatorView({
 
       {/* Interactive Testing & Simulation Action Control Bar */}
       {currentFacility && (
-        <div className="bg-gradient-to-r from-indigo-50/70 via-slate-50 to-emerald-50/70 rounded-3xl p-6 border border-indigo-200 shadow-sm space-y-4">
-          <div className="flex items-center justify-between">
+        <div className="bg-gradient-to-r from-indigo-50/70 via-slate-50 to-emerald-50/70 rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-indigo-200 shadow-sm space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <Zap className="w-5 h-5 text-indigo-600" />
+              <Zap className="w-5 h-5 text-indigo-600 shrink-0" />
               <h3 className="text-sm font-bold text-slate-900">
                 Live Sensor Anomaly Simulation Engine
               </h3>
@@ -109,7 +109,7 @@ export default function IoTSimulatorView({
             The system will instantly evaluate thresholds and automatically create maintenance tasks!
           </p>
 
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-3 pt-2">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5 sm:gap-3 pt-1">
             <button
               onClick={() => handleSimulate('LOW_WATER')}
               disabled={loadingEvent}

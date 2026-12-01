@@ -119,7 +119,7 @@ export default function SplashScreen({ onComplete }) {
           <span className="text-[10px] sm:text-xs font-mono font-bold uppercase tracking-wider text-emerald-300 bg-emerald-950/80 border border-emerald-500/50 px-3 py-1 sm:px-4 sm:py-1.5 rounded-full shadow-inner inline-block">
             Swachh Bharat Mission (Urban 2.0)
           </span>
-          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black text-white mt-2 sm:mt-3.5 tracking-tight">
+          <h1 className="notranslate text-2xl sm:text-4xl lg:text-5xl font-black text-white mt-2 sm:mt-3.5 tracking-tight" translate="no">
             SANITY MANAGEMENT
           </h1>
           <p className="text-xs sm:text-sm text-slate-200 mt-1.5 sm:mt-2 max-w-md mx-auto leading-relaxed font-medium px-2">
@@ -141,7 +141,7 @@ export default function SplashScreen({ onComplete }) {
               <span className="block text-[10px] sm:text-xs text-slate-300 font-extrabold uppercase tracking-wider">
                 {hasLiveGps ? 'GPS Location Locked' : isLocating ? 'Acquiring GPS...' : 'Location Services'}
               </span>
-              <span className="text-xs sm:text-sm font-mono font-bold text-white">
+              <span className="notranslate text-xs sm:text-sm font-mono font-bold text-white" translate="no">
                 {coords.lat.toFixed(3)}° N, {coords.lng.toFixed(3)}° E
               </span>
             </div>

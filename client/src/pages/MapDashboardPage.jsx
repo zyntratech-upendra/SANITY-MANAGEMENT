@@ -72,7 +72,7 @@ export default function MapDashboardPage() {
   return (
     <div className="space-y-4">
       {/* Top Banner */}
-      <div className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-sm flex flex-wrap items-center justify-between gap-4 relative overflow-hidden">
+      <div className="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-slate-200/90 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4 relative overflow-hidden">
         {/* Tricolor accent */}
         <div className="absolute top-0 left-0 right-0 h-1 flex">
           <div className="flex-1 bg-[#FF9933]" />
@@ -80,29 +80,29 @@ export default function MapDashboardPage() {
           <div className="flex-1 bg-[#138808]" />
         </div>
 
-        <div>
-          <div className="flex items-center gap-2 mb-1">
+        <div className="pt-1">
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-1">
             <span className="text-[10px] font-black uppercase text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full border border-emerald-300">
               Sanity Management • Public Restroom GIS
             </span>
-            <span className="text-xs text-slate-400 font-medium">• City Public Restrooms & Transit Corridors</span>
+            <span className="text-[11px] sm:text-xs text-slate-400 font-medium hidden xs:inline">• Transit Corridors & Wards</span>
           </div>
-          <h2 className="text-xl sm:text-2xl font-black text-slate-900 flex items-center gap-2">
-            <MapPin className="w-5 h-5 text-emerald-600" />
-            Live Public Restrooms & City Sanitation GIS Map
+          <h2 className="text-lg sm:text-xl lg:text-2xl font-black text-slate-900 flex items-center gap-2">
+            <MapPin className="w-5 h-5 text-emerald-600 shrink-0" />
+            <span>Live Public Restrooms GIS Map</span>
           </h2>
           <p className="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">
             Geospatial tracking of public toilet complexes and transit hubs with live telemetry, cleanliness status, and GPS turn-by-turn routing.
           </p>
         </div>
 
-        <div className="flex items-center gap-4">
-          <div className="hidden md:flex items-center gap-3">
+        <div className="flex items-center justify-between lg:justify-end gap-3 sm:gap-4 shrink-0">
+          <div className="hidden xl:flex items-center gap-3">
             <UndrawGisMap className="h-16 w-auto" />
             <img
               src="/illustrations/sanitation_cleaning.gif"
               alt="Sanitized Restroom Network"
-              className="h-16 w-16 rounded-2xl border border-emerald-200 shadow-sm object-cover hidden lg:block"
+              className="h-16 w-16 rounded-2xl border border-emerald-200 shadow-sm object-cover"
             />
           </div>
           <span className="text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 shadow-xs">
@@ -112,9 +112,9 @@ export default function MapDashboardPage() {
       </div>
 
       {/* Main Split Layout: Left Directory Drawer + Right GIS Map */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
         {/* Left Sidebar Directory */}
-        <div className="lg:col-span-4 bg-white rounded-3xl border border-slate-200 p-5 shadow-sm flex flex-col h-[680px]">
+        <div className="lg:col-span-4 bg-white rounded-2xl sm:rounded-3xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-col max-h-[420px] lg:max-h-none lg:h-[640px]">
           <div className="mb-4 space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-sm font-extrabold text-slate-900 uppercase tracking-wide">Facility Directory</span>
@@ -123,13 +123,13 @@ export default function MapDashboardPage() {
 
             {/* Search Box */}
             <div className="relative">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-slate-400 absolute start-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 placeholder="Search facility name or ID..."
                 value={sidebarSearch}
                 onChange={(e) => setSidebarSearch(e.target.value)}
-                className="w-full bg-slate-50 text-slate-800 text-sm pl-9 pr-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 font-medium"
+                className="w-full bg-slate-50 text-slate-800 text-sm ps-9 pe-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 font-medium"
               />
             </div>
 
@@ -169,11 +169,11 @@ export default function MapDashboardPage() {
           {/* Facilities Scrollable List */}
           <div className="flex-1 overflow-y-auto space-y-2 pr-1">
             {filtered.length === 0 ? (
-              <div className="text-center py-16 px-4 bg-slate-50/70 rounded-2xl border border-dashed border-slate-200 space-y-3">
+              <div className="text-center py-12 px-4 bg-slate-50/70 rounded-2xl border border-dashed border-slate-200 space-y-3">
                 <img
-                  src="/illustrations/undraw_navigation.svg"
-                  alt="No facilities"
-                  className="h-28 w-auto mx-auto object-contain"
+                  src="/illustrations/gis_map_showcase.jpg"
+                  alt="No facilities plotted"
+                  className="h-32 sm:h-36 w-auto mx-auto rounded-2xl object-contain mix-blend-multiply"
                 />
                 <p className="text-sm font-bold text-slate-800">No Toilet Centers Plotted</p>
                 <p className="text-xs text-slate-500 leading-relaxed">

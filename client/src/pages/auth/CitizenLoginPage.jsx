@@ -80,9 +80,9 @@ export default function CitizenLoginPage() {
           {/* Interactive Illustration + Animated Scan Badge */}
           <div className="mt-4 pt-3 border-t border-purple-100 flex items-center justify-center gap-4">
             <img
-              src="/illustrations/undraw_qr_code_scan.svg"
-              alt="Citizen Scan unDraw"
-              className="h-16 w-auto object-contain"
+              src="/illustrations/portal_citizen.jpg"
+              alt="Citizen Scan Illustration"
+              className="h-20 w-auto rounded-2xl object-contain mix-blend-multiply"
             />
             <img
               src="/illustrations/scanner_laser.gif"
@@ -93,21 +93,21 @@ export default function CitizenLoginPage() {
         </div>
 
         {/* Citizen Notice & Register Link */}
-        <div className="p-4 bg-purple-50/70 border-b border-purple-100 flex items-center justify-between text-xs sm:text-sm">
+        <div className="p-4 bg-purple-50/70 border-b border-purple-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs sm:text-sm">
           <div>
             <span className="block font-bold text-purple-950 text-xs">New to Sanity Management?</span>
             <span className="text-purple-800 text-xs font-medium">Create a citizen account to track live grievance receipts.</span>
           </div>
           <Link
             to="/register"
-            className="px-3.5 py-1.5 bg-purple-600 hover:bg-purple-700 text-white rounded-xl text-xs font-bold cursor-pointer transition-colors shadow-xs"
+            className="w-full sm:w-auto text-center px-3.5 py-1.5 bg-purple-600 hover:bg-purple-700 text-white rounded-xl text-xs font-bold cursor-pointer transition-colors shadow-xs shrink-0"
           >
             Register Now
           </Link>
         </div>
 
         {/* Login Form */}
-        <form onSubmit={handleSubmit} className="p-6 sm:p-8 space-y-5">
+        <form onSubmit={handleSubmit} className="p-5 sm:p-7 space-y-4 sm:space-y-5">
           {error && (
             <div className="p-3.5 bg-red-50 border border-red-200 rounded-2xl text-sm text-red-700 font-medium">
               {error}
@@ -119,14 +119,14 @@ export default function CitizenLoginPage() {
               Citizen Email Address
             </label>
             <div className="relative">
-              <FaEnvelope className="w-4 h-4 text-slate-400 absolute left-4 top-4" />
+              <FaEnvelope className="w-4 h-4 text-slate-400 absolute start-4 top-4" />
               <input
                 type="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="citizen@gmail.com"
-                className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-300 rounded-2xl text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:bg-white font-medium"
+                className="w-full ps-11 pe-4 py-3 bg-slate-50 border border-slate-300 rounded-2xl text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:bg-white font-medium"
               />
             </div>
           </div>
@@ -136,14 +136,14 @@ export default function CitizenLoginPage() {
               Password
             </label>
             <div className="relative">
-              <FaLock className="w-4 h-4 text-slate-400 absolute left-4 top-4" />
+              <FaLock className="w-4 h-4 text-slate-400 absolute start-4 top-4" />
               <input
                 type="password"
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter password"
-                className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-300 rounded-2xl text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:bg-white font-medium"
+                className="w-full ps-11 pe-4 py-3 bg-slate-50 border border-slate-300 rounded-2xl text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:bg-white font-medium"
               />
             </div>
           </div>

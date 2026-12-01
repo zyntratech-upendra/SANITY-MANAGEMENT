@@ -3,6 +3,7 @@ import { NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useSanitation } from '../../context/SanitationContext';
 import SwachhBharatLogo from '../gov/SwachhBharatLogo';
+import LanguageSwitcher from '../LanguageSwitcher';
 import {
   FaUserShield,
   FaBuildingColumns,
@@ -31,7 +32,7 @@ export default function AdminNavbar({ onToggleMobile }) {
   ];
 
   return (
-    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-emerald-200 shadow-sm w-full">
+    <header className="sticky top-0 z-[1100] bg-white/95 backdrop-blur-md border-b border-emerald-200 shadow-sm w-full">
       {/* Main Admin Navbar - Guaranteed Single Line & 100% Responsive on All Devices */}
       <div className="w-full px-2.5 sm:px-5 lg:px-6 xl:px-8 py-2 sm:py-2.5 flex items-center justify-between gap-2 sm:gap-3 lg:gap-4 flex-nowrap overflow-x-hidden">
         {/* Brand */}
@@ -48,7 +49,7 @@ export default function AdminNavbar({ onToggleMobile }) {
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-1.5">
-              <span className="text-xs sm:text-base lg:text-lg font-black tracking-tight text-slate-900 group-hover:text-emerald-700 transition-colors truncate">
+              <span className="notranslate text-xs sm:text-base lg:text-lg font-black tracking-tight text-slate-900 group-hover:text-emerald-700 transition-colors truncate" translate="no">
                 SANITY MANAGEMENT
               </span>
               <span className="text-[8px] sm:text-[10px] font-black uppercase bg-emerald-100 text-emerald-800 px-1.5 sm:px-2 py-0.5 rounded-full border border-emerald-300 shrink-0">
@@ -62,7 +63,7 @@ export default function AdminNavbar({ onToggleMobile }) {
         </div>
 
         {/* Admin Specific Links (Visible on Laptop >= 1024px & Desktop) */}
-        <nav className="hidden lg:flex items-center gap-1 bg-slate-100/90 p-1 rounded-2xl border border-slate-200 shrink-0">
+        <nav className="hidden lg:flex items-center gap-1 bg-slate-100/90 p-1 rounded-2xl border border-slate-200 min-w-0 overflow-x-auto no-scrollbar">
           {links.map((link) => {
             const Icon = link.icon;
             return (
@@ -70,7 +71,7 @@ export default function AdminNavbar({ onToggleMobile }) {
                 key={link.path}
                 to={link.path}
                 className={({ isActive }) =>
-                  `flex items-center gap-1.5 px-2.5 xl:px-3.5 py-1.5 rounded-xl text-xs xl:text-sm font-bold transition-all whitespace-nowrap cursor-pointer ${
+                  `flex items-center gap-1.5 px-2.5 xl:px-3.5 py-1.5 rounded-xl text-xs xl:text-sm font-bold transition-all whitespace-nowrap cursor-pointer shrink-0 ${
                     isActive
                       ? 'bg-emerald-700 text-white shadow-md shadow-emerald-700/20'
                       : 'text-slate-600 hover:text-slate-900 hover:bg-white'
@@ -81,7 +82,7 @@ export default function AdminNavbar({ onToggleMobile }) {
                 <span className="hidden xl:inline">{link.label}</span>
                 <span className="xl:hidden">{link.shortLabel}</span>
                 {link.badge > 0 && (
-                  <span className="ml-1 px-1.5 py-0.5 text-[10px] font-black rounded-full bg-red-500 text-white animate-pulse">
+                  <span className="notranslate ms-1 px-1.5 py-0.5 text-[10px] font-black rounded-full bg-red-500 text-white animate-pulse" translate="no">
                     {link.badge}
                   </span>
                 )}
@@ -90,8 +91,10 @@ export default function AdminNavbar({ onToggleMobile }) {
           })}
         </nav>
 
-        {/* Admin Profile & Logout */}
+        {/* Admin Profile, Translator & Logout */}
         <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          <LanguageSwitcher />
+
           <div className="hidden xl:block text-right">
             <span className="block text-xs sm:text-sm font-extrabold text-slate-800 leading-tight truncate max-w-[140px] 2xl:max-w-none">
               {user?.name || 'Chief Commissioner'}

@@ -22,7 +22,7 @@ export default function QRCodeModal({ facility, onClose }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4 overflow-y-auto">
+    <div className="fixed inset-0 z-[1250] flex items-center justify-center bg-black/40 backdrop-blur-sm p-4 overflow-y-auto">
       <div className="bg-white border border-slate-200 rounded-3xl max-w-md w-full overflow-hidden shadow-2xl animate-in fade-in zoom-in-95 duration-200">
         {/* Header */}
         <div className="flex items-center justify-between p-4 border-b border-slate-100 bg-slate-50/80">
@@ -44,8 +44,8 @@ export default function QRCodeModal({ facility, onClose }) {
         </div>
 
         {/* Printable Placard Box */}
-        <div className="p-6">
-          <div className="bg-white text-slate-900 rounded-2xl p-6 border-4 border-emerald-600 shadow-md text-center relative print:m-0 print:border-4">
+        <div className="p-4 sm:p-6 max-h-[82vh] overflow-y-auto">
+          <div className="bg-white text-slate-900 rounded-2xl p-4 sm:p-6 border-4 border-emerald-600 shadow-md text-center relative print:m-0 print:border-4">
             {/* Gov Header inside placard */}
             <div className="flex items-center justify-center gap-2 mb-2">
               <span className="text-lg">🏛️</span>
@@ -59,23 +59,23 @@ export default function QRCodeModal({ facility, onClose }) {
 
             {/* Facility Name & Code */}
             <div className="bg-slate-50 p-3 rounded-xl mb-4 border border-slate-200">
-              <div className="text-base font-extrabold text-slate-900 leading-tight">{facility.name}</div>
+              <div className="text-sm sm:text-base font-extrabold text-slate-900 leading-tight">{facility.name}</div>
               <div className="text-xs text-slate-600 mt-0.5">{facility.address}</div>
-              <div className="inline-block mt-2 bg-emerald-700 text-white font-mono font-bold text-xs px-2.5 py-0.5 rounded-full">
+              <div className="notranslate inline-block mt-2 bg-emerald-700 text-white font-mono font-bold text-xs px-2.5 py-0.5 rounded-full" translate="no">
                 FACILITY ID: {facility.code}
               </div>
             </div>
 
             {/* QR Code Image */}
-            <div className="bg-white p-3 rounded-2xl border-2 border-dashed border-emerald-400 inline-block shadow-xs mb-3">
+            <div className="bg-white p-2.5 sm:p-3 rounded-2xl border-2 border-dashed border-emerald-400 inline-block shadow-xs mb-3">
               {facility.qrCodeData ? (
                 <img
                   src={facility.qrCodeData}
                   alt={`QR for ${facility.code}`}
-                  className="w-52 h-52 mx-auto object-contain"
+                  className="w-40 h-40 sm:w-52 sm:h-52 mx-auto object-contain"
                 />
               ) : (
-                <div className="w-52 h-52 flex items-center justify-center text-xs text-slate-400 bg-slate-100 rounded-lg">
+                <div className="w-40 h-40 sm:w-52 sm:h-52 flex items-center justify-center text-xs text-slate-400 bg-slate-100 rounded-lg">
                   Generating QR...
                 </div>
               )}
@@ -96,13 +96,13 @@ export default function QRCodeModal({ facility, onClose }) {
           </div>
 
           {/* Direct Link */}
-          <div className="mt-4 bg-slate-50 p-2.5 rounded-xl border border-slate-200 flex items-center justify-between text-xs">
-            <span className="text-slate-600 truncate max-w-[240px] font-mono text-[11px]">{directUrl}</span>
+          <div className="mt-4 bg-slate-50 p-2.5 rounded-xl border border-slate-200 flex items-center justify-between gap-2 text-xs">
+            <span className="notranslate text-slate-600 truncate flex-1 min-w-0 font-mono text-[11px]" translate="no">{directUrl}</span>
             <a
               href={directUrl}
               target="_blank"
               rel="noreferrer"
-              className="text-emerald-700 hover:text-emerald-800 font-bold flex items-center gap-1 text-xs"
+              className="text-emerald-700 hover:text-emerald-800 font-bold flex items-center gap-1 text-xs shrink-0"
             >
               <span>Open Link</span>
               <ExternalLink className="w-3.5 h-3.5" />

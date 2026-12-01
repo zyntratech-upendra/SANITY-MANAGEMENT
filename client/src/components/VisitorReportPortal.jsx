@@ -40,9 +40,9 @@ export default function VisitorReportPortal({
       <div className="max-w-xl mx-auto py-10 px-4 animate-in fade-in duration-300">
         <div className="bg-white border border-slate-200 rounded-3xl p-8 shadow-md text-center space-y-4">
           <img
-            src="/illustrations/undraw_customer_survey.svg"
+            src="/illustrations/portal_citizen.jpg"
             alt="No restrooms registered"
-            className="h-36 sm:h-44 w-auto mx-auto object-contain"
+            className="h-36 sm:h-44 w-auto mx-auto rounded-2xl object-contain mix-blend-multiply"
           />
           <h2 className="text-xl font-black text-slate-900">No Restroom Facilities Registered Yet</h2>
           <p className="text-xs sm:text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
@@ -143,9 +143,9 @@ export default function VisitorReportPortal({
           {/* Success Graphic & Animated Verification GIF */}
           <div className="flex items-center justify-center gap-4 my-3">
             <img
-              src="/illustrations/undraw_done.svg"
-              alt="Submitted Successfully unDraw"
-              className="h-20 w-auto object-contain"
+              src="/illustrations/hero_smart_sanitation.jpg"
+              alt="Submitted Successfully"
+              className="h-24 w-auto rounded-xl object-contain mix-blend-multiply"
             />
             <img
               src="/illustrations/sanitation_cleaning.gif"
@@ -288,7 +288,7 @@ export default function VisitorReportPortal({
         </div>
 
         {/* Form Body */}
-        <form onSubmit={handleSubmit} className="p-6 space-y-5">
+        <form onSubmit={handleSubmit} className="p-4 sm:p-6 space-y-5">
           {/* Target Section inside Complex */}
           <div>
             <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
@@ -348,7 +348,7 @@ export default function VisitorReportPortal({
             <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
               2. Select any issues you noticed (Select all that apply)
             </label>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
+            <div className="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-4 gap-2">
               {issueOptions.map((opt) => {
                 const isSelected = selectedIssues.includes(opt.id);
                 return (

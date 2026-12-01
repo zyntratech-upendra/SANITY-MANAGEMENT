@@ -75,23 +75,23 @@ export default function FacilityList({
   return (
     <div className="space-y-4">
       {/* Top Action Bar */}
-      <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-4">
+      <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
         <div>
-          <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-            <Building2 className="w-5 h-5 text-emerald-600" />
-            Public Toilet Facilities Registry & Assets
+          <h2 className="text-base sm:text-lg font-bold text-slate-900 flex flex-wrap items-center gap-2">
+            <Building2 className="w-5 h-5 text-emerald-600 shrink-0" />
+            <span>Public Toilet Facilities Registry</span>
             <span className="text-xs px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 font-semibold border border-slate-200">
-              {filtered.length} of {facilities.length} registered
+              {filtered.length} of {facilities.length}
             </span>
           </h2>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-slate-500 mt-0.5">
             Municipal sanitation inventory, QR signage generation, GIS coordinates and telemetry monitoring
           </p>
         </div>
 
         <button
           onClick={onOpenRegister}
-          className="flex items-center gap-2 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow-sm transition-all cursor-pointer"
+          className="w-full sm:w-auto flex items-center justify-center gap-2 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow-sm transition-all cursor-pointer shrink-0"
         >
           <Plus className="w-4 h-4 stroke-[3]" />
           <span>Register New Facility</span>
@@ -99,41 +99,43 @@ export default function FacilityList({
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="flex flex-wrap items-center gap-3 bg-white p-3 rounded-2xl border border-slate-200 shadow-sm">
-        <div className="relative flex-1 min-w-[200px]">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+      <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 bg-white p-3 rounded-2xl border border-slate-200 shadow-sm">
+        <div className="relative flex-1 min-w-0 sm:min-w-[200px]">
+          <Search className="w-4 h-4 text-slate-400 absolute start-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
-            placeholder="Search by facility name, code (e.g. TOILET-101), or address..."
+            placeholder="Search by facility name, code, or address..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full bg-slate-50 text-slate-800 text-xs pl-9 pr-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500"
+            className="w-full bg-slate-50 text-slate-800 text-xs ps-9 pe-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500"
           />
         </div>
 
-        <select
-          value={zone}
-          onChange={(e) => setZone(e.target.value)}
-          className="bg-slate-50 text-slate-700 text-xs px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500 font-medium"
-        >
-          <option value="ALL">All Municipal Wards</option>
-          <option value="Central Ward">Central Ward</option>
-          <option value="North Ward">North Ward</option>
-          <option value="South Ward">South Ward</option>
-          <option value="East Ward">East Ward</option>
-        </select>
+        <div className="grid grid-cols-2 sm:flex gap-2">
+          <select
+            value={zone}
+            onChange={(e) => setZone(e.target.value)}
+            className="w-full sm:w-auto bg-slate-50 text-slate-700 text-xs px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500 font-medium cursor-pointer"
+          >
+            <option value="ALL">All Municipal Wards</option>
+            <option value="Central Ward">Central Ward</option>
+            <option value="North Ward">North Ward</option>
+            <option value="South Ward">South Ward</option>
+            <option value="East Ward">East Ward</option>
+          </select>
 
-        <select
-          value={statusFilter}
-          onChange={(e) => setStatusFilter(e.target.value)}
-          className="bg-slate-50 text-slate-700 text-xs px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500 font-medium"
-        >
-          <option value="ALL">All Statuses</option>
-          <option value="AVAILABLE">Available</option>
-          <option value="OCCUPIED">Occupied</option>
-          <option value="CLEANING_IN_PROGRESS">Cleaning In Progress</option>
-          <option value="MAINTENANCE_REQUIRED">Maintenance Required</option>
-        </select>
+          <select
+            value={statusFilter}
+            onChange={(e) => setStatusFilter(e.target.value)}
+            className="w-full sm:w-auto bg-slate-50 text-slate-700 text-xs px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500 font-medium cursor-pointer"
+          >
+            <option value="ALL">All Statuses</option>
+            <option value="AVAILABLE">Available</option>
+            <option value="OCCUPIED">Occupied</option>
+            <option value="CLEANING_IN_PROGRESS">Cleaning</option>
+            <option value="MAINTENANCE_REQUIRED">Maintenance</option>
+          </select>
+        </div>
       </div>
 
       {/* Facilities Grid */}
@@ -240,7 +242,7 @@ export default function FacilityList({
               </div>
 
               {/* Action Buttons */}
-              <div className="grid grid-cols-4 gap-1.5 pt-2 border-t border-slate-100 text-xs">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 pt-2 border-t border-slate-100 text-xs">
                 {/* View on Map Button */}
                 <button
                   onClick={() => onViewOnMap && onViewOnMap(facility)}

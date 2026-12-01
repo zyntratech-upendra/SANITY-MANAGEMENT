@@ -7,8 +7,11 @@ const {
   updateFacility,
   updateStaffStatus,
   deleteFacility,
+  seedSmartNetwork,
 } = require('../controllers/facilityController');
+const { protect, authorize } = require('../middleware/authMiddleware');
 
+router.post('/seed-network', protect, authorize('ADMIN'), seedSmartNetwork);
 router.get('/', getFacilities);
 router.get('/:idOrCode', getFacility);
 router.post('/', createFacility);

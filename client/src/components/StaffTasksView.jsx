@@ -51,18 +51,18 @@ export default function StaffTasksView({
     <div className="space-y-6">
       {/* Staff Roster / Leaderboard Cards */}
       <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
-        <div className="flex items-center justify-between mb-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
           <div>
-            <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-              <Users className="w-5 h-5 text-purple-600" />
-              On-Duty Sanitation Staff & Completion Metrics
+            <h2 className="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
+              <Users className="w-5 h-5 text-purple-600 shrink-0" />
+              <span>On-Duty Sanitation Staff & Completion Metrics</span>
             </h2>
             <p className="text-xs text-slate-500">
               Real-time worker response times, tasks completed today, and quality SLA adherence
             </p>
           </div>
 
-          <div className="text-xs font-semibold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-xl border border-emerald-200">
+          <div className="text-xs font-semibold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-xl border border-emerald-200 self-start sm:self-center shrink-0">
             {staffList.filter((s) => s.status === 'ON_DUTY' || s.status === 'BUSY').length} Active Field Staff
           </div>
         </div>
@@ -126,12 +126,12 @@ export default function StaffTasksView({
           </div>
 
           {/* Filter Pills */}
-          <div className="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200">
+          <div className="flex flex-wrap items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200 w-full sm:w-auto">
             {['ALL', 'PENDING', 'IN_PROGRESS', 'COMPLETED'].map((tab) => (
               <button
                 key={tab}
                 onClick={() => setTaskTab(tab)}
-                className={`text-xs font-semibold px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
+                className={`flex-1 sm:flex-initial text-xs font-semibold px-2.5 sm:px-3 py-1.5 rounded-lg transition-all cursor-pointer whitespace-nowrap ${
                   taskTab === tab
                     ? 'bg-emerald-600 text-white shadow-sm'
                     : 'text-slate-600 hover:text-slate-900'
@@ -154,8 +154,8 @@ export default function StaffTasksView({
                 key={task._id}
                 className="bg-white rounded-2xl border border-slate-200/90 hover:border-slate-300 p-4 shadow-sm transition-all"
               >
-                <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div className="space-y-1.5 flex-1 min-w-[280px]">
+                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                  <div className="space-y-1.5 flex-1 min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
                       <span className="font-mono text-xs font-bold px-2 py-0.5 rounded-md bg-slate-100 text-emerald-700 border border-slate-200">
                         {task.taskId}

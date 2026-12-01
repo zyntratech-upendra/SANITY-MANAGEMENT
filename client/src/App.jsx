@@ -1,10 +1,13 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Component } from 'react';
 import { BrowserRouter, useLocation, Link } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { SanitationProvider, useSanitation } from './context/SanitationContext';
 import { LocationProvider, useLocationCoords } from './context/LocationContext';
+import { LanguageProvider } from './context/LanguageContext';
 
 import RoleBasedNavbar from './components/RoleBasedNavbar';
+import MobileBottomNav from './components/MobileBottomNav';
+import LanguageSwitcher from './components/LanguageSwitcher';
 import SplashScreen from './components/SplashScreen';
 import EmblemOfIndia from './components/gov/EmblemOfIndia';
 import SwachhBharatLogo from './components/gov/SwachhBharatLogo';
@@ -15,6 +18,48 @@ import QRCodeModal from './components/QRCodeModal';
 
 import { ShieldAlert, AlertTriangle, CheckCircle2, X } from 'lucide-react';
 import { FaLocationCrosshairs, FaSatellite, FaShieldHalved } from 'react-icons/fa6';
+
+// Production Error Boundary to gracefully handle unexpected runtime errors
+class AppErrorBoundary extends Component {
+  constructor(props) {
+    super(props);
+    this.state = { hasError: false, errorMessage: '' };
+  }
+
+  static getDerivedStateFromError(error) {
+    return { hasError: true, errorMessage: error?.message || 'Unexpected rendering error' };
+  }
+
+  componentDidCatch(error, info) {
+    console.error('[Sanity Management ErrorBoundary]', error, info);
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="min-h-screen bg-slate-100 flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl border border-slate-200 shadow-xl max-w-md w-full p-6 sm:p-8 text-center space-y-4">
+            <div className="w-14 h-14 mx-auto rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+              <ShieldAlert className="w-7 h-7" />
+            </div>
+            <h2 className="text-lg sm:text-xl font-black text-slate-900">Display Sync Interrupted</h2>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              The civic interface encountered a temporary view update conflict. Reloading restores your live session cleanly.
+            </p>
+            <button
+              type="button"
+              onClick={() => window.location.reload()}
+              className="w-full py-3 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm rounded-2xl shadow-md cursor-pointer transition-colors"
+            >
+              Reload Platform
+            </button>
+          </div>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
 
 // Auto Scroll-To-Top on Route Navigation
 function ScrollToTop() {
@@ -92,9 +137,9 @@ function AppLayout() {
 
       {/* Real-time Toast Alert Notification */}
       {liveToast && (
-        <div className="fixed top-20 right-4 z-50 max-w-sm animate-in slide-in-from-top-4 duration-300">
+        <div className="fixed top-16 sm:top-20 inset-x-3 sm:inset-x-auto sm:right-4 z-[1200] sm:max-w-sm animate-in slide-in-from-top-4 duration-300">
           <div
-            className={`p-4 rounded-2xl border shadow-xl backdrop-blur-md flex items-start gap-3 bg-white ${
+            className={`p-3.5 sm:p-4 rounded-2xl border shadow-xl backdrop-blur-md flex items-start gap-3 bg-white ${
               liveToast.type === 'alert'
                 ? 'border-red-300 text-red-900 shadow-red-100'
                 : liveToast.type === 'warning'
@@ -126,7 +171,7 @@ function AppLayout() {
       )}
 
       {/* Main Separate Dashboard Views via AppRoutes */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 py-6 pb-8">
+      <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-5 lg:px-6 py-4 sm:py-6 pb-10">
         <AppRoutes />
       </main>
 
@@ -148,26 +193,26 @@ function AppLayout() {
       )}
 
       {/* Redesigned Modern Civic Footer */}
-      <footer className="mt-auto bg-slate-950 text-slate-300 border-t border-slate-800/80 select-none">
+      <footer className="mt-auto bg-slate-950 text-slate-300 border-t border-slate-800/80 select-none pb-20 lg:pb-0">
         {/* Subtle Top Gradient Accent Line */}
         <div className="h-1 w-full bg-gradient-to-r from-emerald-500 via-teal-400 to-emerald-600" />
 
         {/* Main Footer Container */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 lg:py-14">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10 lg:py-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10">
             {/* Col 1: Brand, Identity & Mission (Span 5) */}
             <div className="lg:col-span-5 space-y-4">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-700 p-1.5 flex items-center justify-center shadow-lg shadow-emerald-900/40 shrink-0 border border-emerald-500/30">
+                <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-700 p-1.5 flex items-center justify-center shadow-lg shadow-emerald-900/40 shrink-0 border border-emerald-500/30">
                   <img
                     src="/logo.png"
                     alt="Sanity Management"
                     className="w-full h-full object-contain"
                   />
                 </div>
-                <div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-xl font-black tracking-tight text-white">
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="notranslate text-lg sm:text-xl font-black tracking-tight text-white" translate="no">
                       SANITY MANAGEMENT
                     </span>
                     <span className="text-[10px] font-black uppercase bg-emerald-950 text-emerald-300 border border-emerald-700/60 px-2 py-0.5 rounded-full">
@@ -183,10 +228,10 @@ function AppLayout() {
               </p>
 
               {/* Live Operational Status Pill */}
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-xs text-slate-300">
+              <div className="inline-flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-2xl sm:rounded-full bg-slate-900 border border-slate-800 text-xs text-slate-300">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-sm shadow-emerald-400" />
                 <span className="font-semibold text-emerald-400">All Systems Operational</span>
-                <span className="text-slate-600">•</span>
+                <span className="text-slate-600 hidden sm:inline">•</span>
                 <span className="font-mono text-[11px] text-slate-400">Cloud IoT Telemetry Active</span>
               </div>
             </div>
@@ -265,11 +310,15 @@ function AppLayout() {
                   </div>
                 </div>
 
+                {/* All-India Website Translator Button */}
+                <LanguageSwitcher variant="footer" />
+
                 {/* Live GPS Button */}
                 <button
                   type="button"
                   onClick={requestLocation}
-                  className="w-full py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-850 border border-slate-800 text-xs font-mono text-slate-300 flex items-center justify-between transition-colors cursor-pointer"
+                  className="notranslate w-full py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-mono text-slate-300 flex items-center justify-between transition-colors cursor-pointer"
+                  translate="no"
                 >
                   <span className="flex items-center gap-1.5">
                     <FaLocationCrosshairs className={`w-3.5 h-3.5 ${hasLiveGps ? 'text-emerald-400 animate-pulse' : 'text-amber-400'}`} />
@@ -286,12 +335,12 @@ function AppLayout() {
 
         {/* Bottom Sub-footer */}
         <div className="border-t border-slate-900 bg-black/40">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 text-center sm:text-left">
             <div>
-              © 2027 <span className="text-slate-300 font-bold">Sanity Management</span> • Rajamahendravaram Municipal Corporation (RMC) & Ratan Tata Innovation Hub (RTIH).
+              © 2027 <span className="notranslate text-slate-300 font-bold" translate="no">Sanity Management</span> • Rajamahendravaram Municipal Corporation (RMC) & Ratan Tata Innovation Hub (RTIH).
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center justify-center gap-3">
               <button
                 type="button"
                 onClick={() => {
@@ -310,20 +359,26 @@ function AppLayout() {
           </div>
         </div>
       </footer>
+      {/* Sticky Mobile App Bottom Navigation Dock */}
+      <MobileBottomNav />
     </div>
   );
 }
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <LocationProvider>
-        <AuthProvider>
-          <SanitationProvider>
-            <AppLayout />
-          </SanitationProvider>
-        </AuthProvider>
-      </LocationProvider>
-    </BrowserRouter>
+    <AppErrorBoundary>
+      <BrowserRouter>
+        <LanguageProvider>
+          <LocationProvider>
+            <AuthProvider>
+              <SanitationProvider>
+                <AppLayout />
+              </SanitationProvider>
+            </AuthProvider>
+          </LocationProvider>
+        </LanguageProvider>
+      </BrowserRouter>
+    </AppErrorBoundary>
   );
 }

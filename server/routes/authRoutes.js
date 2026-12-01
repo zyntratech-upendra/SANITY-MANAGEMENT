@@ -8,6 +8,7 @@ const {
   allotFacilities,
   getUsers,
   getMe,
+  deleteUser,
 } = require('../controllers/authController');
 const { protect, authorize } = require('../middleware/authMiddleware');
 
@@ -25,6 +26,7 @@ router.post('/create-lead', protect, authorize('ADMIN'), createMunicipalLead);
 // Lead or Admin endpoints
 router.post('/create-worker', protect, authorize('ADMIN', 'MUNICIPAL_LEAD'), createWorker);
 router.post('/allot-facilities', protect, authorize('ADMIN', 'MUNICIPAL_LEAD'), allotFacilities);
+router.delete('/users/:id', protect, authorize('ADMIN', 'MUNICIPAL_LEAD'), deleteUser);
 
 module.exports = router;
 

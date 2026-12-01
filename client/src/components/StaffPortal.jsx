@@ -38,22 +38,6 @@ export default function StaffPortal({
   const currentStaff = staffList.find((s) => s.staffId === selectedStaffId) || staffList[0];
   const currentFacility = facilities.find((f) => f._id === selectedFacilityId) || facilities[0];
 
-  if (facilities.length === 0) {
-    return (
-      <div className="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200 text-center space-y-4 max-w-xl mx-auto my-6 animate-in fade-in duration-300">
-        <img
-          src="/illustrations/undraw_clean_up.svg"
-          alt="No facilities"
-          className="h-36 sm:h-44 w-auto mx-auto object-contain"
-        />
-        <h2 className="text-lg sm:text-xl font-black text-slate-900">No Toilet Centers Registered Yet</h2>
-        <p className="text-xs sm:text-sm text-slate-500 max-w-md mx-auto leading-relaxed">
-          Field staff operations and cleaning timers require at least one registered restroom complex in the system.
-        </p>
-      </div>
-    );
-  }
-
   useEffect(() => {
     const inProgress = tasks.find(
       (t) => t.status === 'IN_PROGRESS' && t.assignedStaff?.staffId === selectedStaffId
@@ -83,6 +67,22 @@ export default function StaffPortal({
     }
     return () => clearInterval(interval);
   }, [isTimerRunning]);
+
+  if (facilities.length === 0) {
+    return (
+      <div className="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200 text-center space-y-4 max-w-xl mx-auto my-6 animate-in fade-in duration-300">
+        <img
+          src="/illustrations/portal_worker.jpg"
+          alt="No facilities"
+          className="h-40 sm:h-48 w-auto mx-auto rounded-2xl object-contain mix-blend-multiply"
+        />
+        <h2 className="text-lg sm:text-xl font-black text-slate-900">No Toilet Centers Registered Yet</h2>
+        <p className="text-xs sm:text-sm text-slate-500 max-w-md mx-auto leading-relaxed">
+          Field staff operations and cleaning timers require at least one registered restroom complex in the system.
+        </p>
+      </div>
+    );
+  }
 
   const formatTimer = (seconds) => {
     const mins = Math.floor(seconds / 60);

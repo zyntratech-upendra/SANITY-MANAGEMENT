@@ -3,6 +3,7 @@ import { NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useSanitation } from '../../context/SanitationContext';
 import SwachhBharatLogo from '../gov/SwachhBharatLogo';
+import LanguageSwitcher from '../LanguageSwitcher';
 import {
   FaBuildingColumns,
   FaMapLocationDot,
@@ -10,6 +11,9 @@ import {
   FaUsers,
   FaArrowRightFromBracket,
   FaBars,
+  FaChartLine,
+  FaRadio,
+  FaGaugeHigh,
 } from 'react-icons/fa6';
 
 export default function LeadNavbar({ onToggleMobile }) {
@@ -20,14 +24,16 @@ export default function LeadNavbar({ onToggleMobile }) {
   const pendingComplaints = complaints.filter((c) => c.status !== 'RESOLVED').length;
 
   const links = [
-    { path: '/lead', label: 'Ward Complexes', icon: FaBuildingColumns },
-    { path: '/map', label: 'Ward GIS Map', icon: FaMapLocationDot },
-    { path: '/complaints', label: 'Ward Grievances', icon: FaClipboardList, badge: pendingComplaints },
-    { path: '/staff', label: 'Sanitation Staff', icon: FaUsers },
+    { path: '/lead', label: 'Ward Console', shortLabel: 'Console', icon: FaGaugeHigh, end: true },
+    { path: '/lead/alerts', label: 'Alerts & Tickets', shortLabel: 'Alerts', icon: FaClipboardList, badge: pendingComplaints },
+    { path: '/lead/analytics', label: 'Analytics', shortLabel: 'Analytics', icon: FaChartLine },
+    { path: '/lead/map', label: 'Ward GIS Map', shortLabel: 'GIS Map', icon: FaMapLocationDot },
+    { path: '/lead/iot', label: 'IoT Sensors', shortLabel: 'IoT', icon: FaRadio },
+    { path: '/lead/workers', label: 'Workforce', shortLabel: 'Workers', icon: FaUsers },
   ];
 
   return (
-    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-blue-200 shadow-sm w-full">
+    <header className="sticky top-0 z-[1100] bg-white/95 backdrop-blur-md border-b border-blue-200 shadow-sm w-full">
       {/* Main Lead Navbar - Guaranteed Single Line & 100% Responsive on All Devices */}
       <div className="w-full px-2.5 sm:px-5 lg:px-6 xl:px-8 py-2 sm:py-2.5 flex items-center justify-between gap-2 sm:gap-3 lg:gap-4 flex-nowrap overflow-x-hidden">
         {/* Brand */}
@@ -44,7 +50,7 @@ export default function LeadNavbar({ onToggleMobile }) {
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-1.5">
-              <span className="text-xs sm:text-base lg:text-lg font-black tracking-tight text-slate-900 group-hover:text-blue-700 transition-colors truncate">
+              <span className="notranslate text-xs sm:text-base lg:text-lg font-black tracking-tight text-slate-900 group-hover:text-blue-700 transition-colors truncate" translate="no">
                 SANITY MANAGEMENT
               </span>
               <span className="text-[8px] sm:text-[10px] font-black uppercase bg-blue-100 text-blue-800 px-1.5 sm:px-2 py-0.5 rounded-full border border-blue-300 shrink-0">
@@ -58,15 +64,16 @@ export default function LeadNavbar({ onToggleMobile }) {
         </div>
 
         {/* Lead Specific Links */}
-        <nav className="hidden lg:flex items-center gap-1 bg-slate-100/90 p-1 rounded-2xl border border-slate-200 shrink-0">
+        <nav className="hidden lg:flex items-center gap-1 bg-slate-100/90 p-1 rounded-2xl border border-slate-200 min-w-0 overflow-x-auto no-scrollbar">
           {links.map((link) => {
             const Icon = link.icon;
             return (
               <NavLink
                 key={link.path}
                 to={link.path}
+                end={link.end}
                 className={({ isActive }) =>
-                  `flex items-center gap-1.5 px-2.5 xl:px-3.5 py-1.5 rounded-xl text-xs xl:text-sm font-bold transition-all whitespace-nowrap cursor-pointer ${
+                  `flex items-center gap-1.5 px-2.5 xl:px-3.5 py-1.5 rounded-xl text-xs xl:text-sm font-bold transition-all whitespace-nowrap cursor-pointer shrink-0 ${
                     isActive
                       ? 'bg-blue-600 text-white shadow-md shadow-blue-600/20'
                       : 'text-slate-600 hover:text-slate-900 hover:bg-white'
@@ -74,9 +81,10 @@ export default function LeadNavbar({ onToggleMobile }) {
                 }
               >
                 <Icon className="w-3.5 h-3.5 shrink-0" />
-                <span>{link.label}</span>
+                <span className="hidden xl:inline">{link.label}</span>
+                <span className="xl:hidden">{link.shortLabel}</span>
                 {link.badge > 0 && (
-                  <span className="ml-1 px-1.5 py-0.5 text-[10px] font-black rounded-full bg-red-500 text-white animate-pulse">
+                  <span className="notranslate ms-1 px-1.5 py-0.5 text-[10px] font-black rounded-full bg-red-500 text-white animate-pulse" translate="no">
                     {link.badge}
                   </span>
                 )}
@@ -85,8 +93,10 @@ export default function LeadNavbar({ onToggleMobile }) {
           })}
         </nav>
 
-        {/* Lead Profile & Logout */}
+        {/* Lead Profile, Translator & Logout */}
         <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          <LanguageSwitcher />
+
           <div className="hidden xl:block text-right">
             <span className="block text-xs sm:text-sm font-extrabold text-slate-800 leading-tight truncate max-w-[140px] 2xl:max-w-none">
               {user?.name || 'Ward Officer'}

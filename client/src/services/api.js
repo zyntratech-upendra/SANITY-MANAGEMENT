@@ -46,6 +46,7 @@ export const api = {
     const query = new URLSearchParams(params).toString();
     return request(`/auth/users${query ? `?${query}` : ''}`);
   },
+  deleteUser: (id) => request(`/auth/users/${id}`, { method: 'DELETE' }),
   getMe: () => request('/auth/me'),
 
   // Facilities (Toilet Centers)
@@ -58,6 +59,7 @@ export const api = {
   updateFacility: (id, data) => request(`/facilities/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
   updateStaffStatus: (id, data) => request(`/facilities/${id}/staff-status`, { method: 'PATCH', body: JSON.stringify(data) }),
   deleteFacility: (id) => request(`/facilities/${id}`, { method: 'DELETE' }),
+  seedSmartNetwork: () => request('/facilities/seed-network', { method: 'POST' }),
 
   // Complaints & Visitor Grievances
   getComplaints: (params = {}) => {

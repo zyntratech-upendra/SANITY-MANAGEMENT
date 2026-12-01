@@ -195,7 +195,7 @@ const createWorker = async (req, res) => {
   }
 };
 
-// @desc Allot facilities to Lead or Worker
+// @desc Allot facilities to Lead or Worker (supports adding & un-allotting)
 // @route POST /api/auth/allot-facilities
 const allotFacilities = async (req, res) => {
   try {
@@ -210,24 +210,75 @@ const allotFacilities = async (req, res) => {
 
     if (targetUser.role === 'MUNICIPAL_LEAD') {
       await Facility.updateMany(
-        { _id: { $in: facilityIds } },
-        { assignedLead: { userId: targetUser._id, name: targetUser.name, email: targetUser.email } }
+        { 'assignedLead.userId': targetUser._id, _id: { $nin: facilityIds } },
+        { assignedLead: { userId: null, name: 'Unassigned Municipal Lead', email: '' } }
+      );
+      if (facilityIds.length > 0) {
+        await Facility.updateMany(
+          { _id: { $in: facilityIds } },
+          { assignedLead: { userId: targetUser._id, name: targetUser.name, email: targetUser.email } }
+        );
+      }
+    } else if (targetUser.role === 'WORKER') {
+      await Facility.updateMany(
+        { 'assignedWorker.userId': targetUser._id, _id: { $nin: facilityIds } },
+        {
+          assignedWorker: { userId: null, name: 'Unassigned Field Worker', phone: '' },
+          assignedStaff: { staffId: '', name: 'Unassigned', phone: '' },
+        }
+      );
+      if (facilityIds.length > 0) {
+        await Facility.updateMany(
+          { _id: { $in: facilityIds } },
+          {
+            assignedWorker: { userId: targetUser._id, name: targetUser.name, phone: targetUser.phone },
+            assignedStaff: { staffId: targetUser._id.toString(), name: targetUser.name, phone: targetUser.phone },
+          }
+        );
+      }
+    }
+
+    const populated = await User.findById(targetUser._id).select('-password').populate('allottedFacilities');
+    res.json({
+      success: true,
+      message: `Facilities allotted successfully to ${targetUser.name}.`,
+      user: populated,
+    });
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message });
+  }
+};
+
+// @desc Delete Lead or Worker account & unassign from facilities
+// @route DELETE /api/auth/users/:id
+const deleteUser = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const targetUser = await User.findById(id);
+    if (!targetUser) {
+      return res.status(404).json({ success: false, message: 'User not found.' });
+    }
+    if (targetUser.role === 'ADMIN') {
+      return res.status(403).json({ success: false, message: 'Primary Admin accounts cannot be deleted.' });
+    }
+
+    if (targetUser.role === 'MUNICIPAL_LEAD') {
+      await Facility.updateMany(
+        { 'assignedLead.userId': targetUser._id },
+        { assignedLead: { userId: null, name: 'Unassigned Municipal Lead', email: '' } }
       );
     } else if (targetUser.role === 'WORKER') {
       await Facility.updateMany(
-        { _id: { $in: facilityIds } },
+        { 'assignedWorker.userId': targetUser._id },
         {
-          assignedWorker: { userId: targetUser._id, name: targetUser.name, phone: targetUser.phone },
-          assignedStaff: { staffId: targetUser._id.toString(), name: targetUser.name, phone: targetUser.phone },
+          assignedWorker: { userId: null, name: 'Unassigned Field Worker', phone: '' },
+          assignedStaff: { staffId: '', name: 'Unassigned', phone: '' },
         }
       );
     }
 
-    res.json({
-      success: true,
-      message: `Facilities allotted successfully to ${targetUser.name}.`,
-      user: targetUser,
-    });
+    await User.findByIdAndDelete(id);
+    res.json({ success: true, message: `${targetUser.name} removed from directory.` });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });
   }
@@ -268,5 +319,6 @@ module.exports = {
   allotFacilities,
   getUsers,
   getMe,
+  deleteUser,
 };
 

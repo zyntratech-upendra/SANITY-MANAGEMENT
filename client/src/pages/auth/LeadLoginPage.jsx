@@ -79,9 +79,9 @@ export default function LeadLoginPage() {
           {/* Interactive Illustration + Animated Telemetry Badge */}
           <div className="mt-4 pt-3 border-t border-blue-100 flex items-center justify-center gap-4">
             <img
-              src="/illustrations/undraw_co_workers.svg"
-              alt="Municipal Lead unDraw"
-              className="h-16 w-auto object-contain"
+              src="/illustrations/portal_lead.jpg"
+              alt="Municipal Lead Illustration"
+              className="h-20 w-auto rounded-2xl object-contain mix-blend-multiply"
             />
             <img
               src="/illustrations/iot_radar_telemetry.gif"
@@ -92,12 +92,12 @@ export default function LeadLoginPage() {
         </div>
 
         {/* Official Access Notice & Demo Fill */}
-        <div className="p-4 bg-blue-50/70 border-b border-blue-100 flex items-center justify-between gap-3 text-xs">
+        <div className="p-4 bg-blue-50/70 border-b border-blue-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
           <div className="flex items-start gap-2.5">
             <FaShieldHalved className="w-4 h-4 text-blue-700 shrink-0 mt-0.5" />
             <div>
               <span className="block font-bold text-blue-950 text-xs">Municipal Officer Access:</span>
-              <span className="text-blue-800 font-mono text-[11px] font-bold">saipavan@gmail.com / lead123</span>
+              <span className="notranslate text-blue-800 font-mono text-[11px] font-bold break-all" translate="no">saipavan@gmail.com / lead123</span>
             </div>
           </div>
           <button
@@ -106,14 +106,14 @@ export default function LeadLoginPage() {
               setEmail('saipavan@gmail.com');
               setPassword('lead123');
             }}
-            className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-bold text-xs rounded-xl shadow-xs transition-all cursor-pointer whitespace-nowrap shrink-0"
+            className="w-full sm:w-auto px-3 py-1.5 bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-bold text-xs rounded-xl shadow-xs transition-all cursor-pointer whitespace-nowrap shrink-0"
           >
             Auto Fill
           </button>
         </div>
 
         {/* Login Form */}
-        <form onSubmit={handleSubmit} className="p-6 sm:p-8 space-y-5">
+        <form onSubmit={handleSubmit} className="p-5 sm:p-7 space-y-4 sm:space-y-5">
           {error && (
             <div className="p-3.5 bg-red-50 border border-red-200 rounded-2xl text-sm text-red-700 font-medium">
               {error}
@@ -125,14 +125,14 @@ export default function LeadLoginPage() {
               Municipal Officer Email ID
             </label>
             <div className="relative">
-              <FaEnvelope className="w-4 h-4 text-slate-400 absolute left-4 top-4" />
+              <FaEnvelope className="w-4 h-4 text-slate-400 absolute start-4 top-4" />
               <input
                 type="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="lead.ward@swachh.gov.in"
-                className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-300 rounded-2xl text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white font-medium"
+                className="w-full ps-11 pe-4 py-3 bg-slate-50 border border-slate-300 rounded-2xl text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white font-medium"
               />
             </div>
           </div>
@@ -142,14 +142,14 @@ export default function LeadLoginPage() {
               Officer Security Password
             </label>
             <div className="relative">
-              <FaLock className="w-4 h-4 text-slate-400 absolute left-4 top-4" />
+              <FaLock className="w-4 h-4 text-slate-400 absolute start-4 top-4" />
               <input
                 type="password"
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter password"
-                className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-300 rounded-2xl text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white font-medium"
+                className="w-full ps-11 pe-4 py-3 bg-slate-50 border border-slate-300 rounded-2xl text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white font-medium"
               />
             </div>
           </div>

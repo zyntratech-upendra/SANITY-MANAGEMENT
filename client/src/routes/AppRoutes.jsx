@@ -63,8 +63,11 @@ export default function AppRoutes() {
       {/* 4 Dedicated Role Dashboards */}
       <Route path="/admin" element={<AdminDashboardPage />} />
       <Route path="/lead" element={<LeadDashboardPage />} />
+      <Route path="/lead/:tab" element={<LeadDashboardPage />} />
       <Route path="/worker" element={<WorkerDashboardPage />} />
+      <Route path="/worker/:tab" element={<WorkerDashboardPage />} />
       <Route path="/citizen" element={<CitizenDashboardPage />} />
+      <Route path="/citizen/:tab" element={<CitizenDashboardPage />} />
 
       {/* Core Public & Municipal Views */}
       <Route path="/map" element={<MapDashboardPage />} />

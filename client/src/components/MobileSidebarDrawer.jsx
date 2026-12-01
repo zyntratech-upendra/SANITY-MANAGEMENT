@@ -5,6 +5,7 @@ import { useLocationCoords } from '../context/LocationContext';
 import { useSanitation } from '../context/SanitationContext';
 import SwachhBharatLogo from './gov/SwachhBharatLogo';
 import DigitalIndiaLogo from './gov/DigitalIndiaLogo';
+import LanguageSwitcher from './LanguageSwitcher';
 import {
   FaXmark,
   FaBuildingColumns,
@@ -59,23 +60,28 @@ export default function MobileSidebarDrawer({ isOpen, onClose }) {
         ];
       case 'MUNICIPAL_LEAD':
         return [
-          { path: '/lead', label: 'Ward Sanitation Centers', icon: FaBuildingColumns },
-          { path: '/map', label: 'Ward GIS Restroom Map', icon: FaMapLocationDot },
-          { path: '/complaints', label: 'Ward Grievances', icon: FaClipboardList, badge: pendingComplaints },
-          { path: '/staff', label: 'Sanitation Staff Management', icon: FaUsers },
+          { path: '/lead', label: 'Ward Command Console', icon: FaBuildingColumns },
+          { path: '/lead/alerts', label: 'Ward Alerts & Tickets', icon: FaClipboardList, badge: pendingComplaints },
+          { path: '/lead/analytics', label: 'Ward Hygiene Analytics', icon: FaChartLine },
+          { path: '/lead/map', label: 'Ward GIS Restroom Map', icon: FaMapLocationDot },
+          { path: '/lead/iot', label: 'Ward IoT Telemetry', icon: FaRadio },
+          { path: '/lead/centers', label: 'Ward Toilet Complexes', icon: FaBuildingColumns },
+          { path: '/lead/workers', label: 'Field Workforce & Shifts', icon: FaUsers },
         ];
       case 'WORKER':
         return [
           { path: '/worker', label: 'Cleaning Tasks & Timer', icon: FaBroom },
-          { path: '/map', label: 'Facility Route Map', icon: FaMapLocationDot },
-          { path: '/staff-duty', label: 'Duty Shift Log', icon: FaClock },
+          { path: '/worker/centers', label: 'My Allotted Complexes', icon: FaBuildingColumns },
+          { path: '/worker/map', label: 'Facility Route Map', icon: FaMapLocationDot },
+          { path: '/worker/history', label: 'Completed Shift History', icon: FaClock },
         ];
       case 'CITIZEN':
         return [
           { path: '/citizen', label: 'Scan & Report Grievance', icon: FaQrcode },
-          { path: '/map', label: 'Nearby Restrooms GIS', icon: FaMapLocationDot },
-          { path: '/kiosk', label: 'Quick QR Placard Scanner', icon: FaClipboardList },
-          { path: '/portal', label: 'Civic Portals Hub', icon: FaBuildingColumns },
+          { path: '/citizen/nearby', label: 'Nearby Restrooms Finder', icon: FaLocationCrosshairs },
+          { path: '/citizen/map', label: 'Live Restrooms GIS Map', icon: FaMapLocationDot },
+          { path: '/citizen/tickets', label: 'My Submitted Reports', icon: FaClipboardList },
+          { path: '/kiosk', label: 'Quick QR Placard Scanner', icon: FaQrcode },
         ];
       default:
         return [
@@ -105,7 +111,7 @@ export default function MobileSidebarDrawer({ isOpen, onClose }) {
   const roleBadge = getRoleBadge();
 
   return (
-    <div className="fixed inset-0 z-50 overflow-hidden select-none animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-[1200] overflow-hidden select-none animate-in fade-in duration-200">
       {/* Dark Translucent Backdrop */}
       <div
         onClick={onClose}
@@ -113,12 +119,12 @@ export default function MobileSidebarDrawer({ isOpen, onClose }) {
       />
 
       {/* Slide-over Drawer (Width: 320px - 85vw) */}
-      <div className="fixed inset-y-0 right-0 max-w-full flex pl-10 z-50">
+      <div className="fixed inset-y-0 end-0 max-w-full flex ps-10 z-[1210]">
         <div className="w-80 max-w-[85vw] bg-white shadow-2xl flex flex-col h-full animate-in slide-in-from-right duration-300">
           
           {/* Drawer Header */}
           <div className="p-4 bg-slate-900 text-white flex items-center justify-between border-b border-slate-800">
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-2.5 min-w-0">
               <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-700 p-1 flex items-center justify-center shrink-0 shadow-md">
                 <img
                   src="/logo.png"
@@ -126,11 +132,11 @@ export default function MobileSidebarDrawer({ isOpen, onClose }) {
                   className="w-full h-full object-contain"
                 />
               </div>
-              <div>
-                <span className="block text-sm font-black tracking-tight text-white leading-tight">
+              <div className="min-w-0">
+                <span className="notranslate block text-sm font-black tracking-tight text-white leading-tight truncate" translate="no">
                   SANITY MANAGEMENT
                 </span>
-                <span className="text-[10px] text-emerald-400 font-semibold tracking-wide">
+                <span className="text-[10px] text-emerald-400 font-semibold tracking-wide block truncate">
                   Smart Sanitation OS
                 </span>
               </div>
@@ -250,7 +256,10 @@ export default function MobileSidebarDrawer({ isOpen, onClose }) {
           </div>
 
           {/* Drawer Footer Controls */}
-          <div className="p-4 bg-slate-50 border-t border-slate-200 space-y-3">
+          <div className="p-4 bg-slate-50 border-t border-slate-200 space-y-2.5">
+            {/* Language Translator */}
+            <LanguageSwitcher variant="drawer" />
+
             {/* GPS Indicator */}
             <button
               type="button"

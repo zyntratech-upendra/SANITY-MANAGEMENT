@@ -1,4 +1,5 @@
 const Facility = require('../models/Facility');
+const User = require('../models/User');
 const QRCode = require('qrcode');
 
 // Generate QR code for a facility
@@ -179,8 +180,16 @@ const updateFacility = async (req, res) => {
   try {
     const io = req.app.get('io');
     const { id } = req.params;
+    const payload = { ...req.body };
 
-    const facility = await Facility.findByIdAndUpdate(id, req.body, { new: true, runValidators: true });
+    if (Array.isArray(payload.blocks) && payload.blocks.length > 0) {
+      payload.totalStallsCount = payload.blocks.reduce(
+        (acc, b) => acc + (Number(b.stallsCount) || 0) + (Number(b.urinalsCount) || 0),
+        0
+      );
+    }
+
+    const facility = await Facility.findByIdAndUpdate(id, payload, { new: true, runValidators: true });
     if (!facility) {
       return res.status(404).json({ success: false, message: 'Facility not found' });
     }
@@ -262,6 +271,167 @@ const deleteFacility = async (req, res) => {
   }
 };
 
+// SEED realistic multi-ward Smart Sanitation Network (additive, preserves existing facilities)
+const seedSmartNetwork = async (req, res) => {
+  try {
+    const io = req.app.get('io');
+    const leadUser = await User.findOne({ role: 'MUNICIPAL_LEAD' });
+    const workerUser = await User.findOne({ role: 'WORKER' });
+
+    const sampleHubs = [
+      {
+        code: 'TOILET-101',
+        name: 'Pushkar Ghat Main Pilgrim Sanitation Hub',
+        buildingName: 'Pushkar Ghat Riverfront Pavilion',
+        zone: 'Central Ward',
+        address: 'Pushkar Ghat Road, Godavari Bund, Rajamahendravaram',
+        location: { lat: 16.9942, lng: 81.7766 },
+        blocks: [
+          { blockName: 'Male Section (Stalls & Urinals)', type: 'Male', stallsCount: 5, urinalsCount: 6 },
+          { blockName: 'Female Section (Private Cabins)', type: 'Female', stallsCount: 6, urinalsCount: 0 },
+          { blockName: 'Divyang / Accessible & Baby Care', type: 'Accessible', stallsCount: 2, urinalsCount: 0 },
+        ],
+        totalStallsCount: 19,
+        status: { availability: 'AVAILABLE', cleanliness: 'EXCELLENT', lastCleanedAt: new Date(Date.now() - 25 * 60000) },
+        telemetry: { waterLevel: 96, odorLevelPpm: 9, isOccupied: false, footfallCountToday: 342, soapLevel: 92, paperLevel: 88, sensorOnline: true },
+        ratings: { average: 4.9, count: 86 },
+      },
+      {
+        code: 'TOILET-102',
+        name: 'Kotilingala Ghat High-Footfall Complex',
+        buildingName: 'Kotilingeswara Concourse',
+        zone: 'North Ward',
+        address: 'Kotilingala Temple Road, Godavari Riverfront',
+        location: { lat: 17.0015, lng: 81.7712 },
+        blocks: [
+          { blockName: 'Pilgrim Changing & Wash Cabins', type: 'All-Gender', stallsCount: 8, urinalsCount: 4 },
+          { blockName: 'Accessible Divyang Pavilion', type: 'Accessible', stallsCount: 2, urinalsCount: 0 },
+        ],
+        totalStallsCount: 14,
+        status: { availability: 'OCCUPIED', cleanliness: 'EXCELLENT', lastCleanedAt: new Date(Date.now() - 45 * 60000) },
+        telemetry: { waterLevel: 88, odorLevelPpm: 14, isOccupied: true, footfallCountToday: 294, soapLevel: 81, paperLevel: 76, sensorOnline: true },
+        ratings: { average: 4.8, count: 62 },
+      },
+      {
+        code: 'TOILET-103',
+        name: 'Saraswati Ghat Automated Smart Pod',
+        buildingName: 'Saraswati VIP Protocol Pavilion',
+        zone: 'North Ward',
+        address: 'Saraswati Ghat Approach Road, Godavari Bund',
+        location: { lat: 16.9912, lng: 81.7788 },
+        blocks: [
+          { blockName: 'Touchless Smart Pods', type: 'All-Gender', stallsCount: 3, urinalsCount: 1 },
+          { blockName: 'Divyang Assisted Access', type: 'Accessible', stallsCount: 1, urinalsCount: 0 },
+        ],
+        totalStallsCount: 5,
+        status: { availability: 'CLEANING_IN_PROGRESS', cleanliness: 'SATISFACTORY', lastCleanedAt: new Date(Date.now() - 120 * 60000) },
+        telemetry: { waterLevel: 74, odorLevelPpm: 22, isOccupied: false, footfallCountToday: 118, soapLevel: 65, paperLevel: 62, sensorOnline: true },
+        ratings: { average: 4.5, count: 39 },
+      },
+      {
+        code: 'TOILET-104',
+        name: 'Markandeya Ghat Pilgrim Complex',
+        buildingName: 'Markandeya Temple Precinct Pavilion',
+        zone: 'South Ward',
+        address: 'Markandeya Swamy Temple Road, Godavari Bund',
+        location: { lat: 16.9978, lng: 81.7735 },
+        blocks: [
+          { blockName: 'Pilgrim Male Concourse', type: 'Male', stallsCount: 6, urinalsCount: 8 },
+          { blockName: 'Pilgrim Female Concourse', type: 'Female', stallsCount: 6, urinalsCount: 0 },
+          { blockName: 'Divyang Wheelchair Unit', type: 'Accessible', stallsCount: 2, urinalsCount: 0 },
+        ],
+        totalStallsCount: 22,
+        status: { availability: 'MAINTENANCE_REQUIRED', cleanliness: 'CRITICAL_UNHYGIENIC', lastCleanedAt: new Date(Date.now() - 280 * 60000) },
+        telemetry: { waterLevel: 16, odorLevelPpm: 54, isOccupied: false, footfallCountToday: 412, soapLevel: 12, paperLevel: 18, sensorOnline: true },
+        ratings: { average: 3.4, count: 95 },
+      },
+      {
+        code: 'TOILET-105',
+        name: 'Central Railway Junction Bio-Toilet Hub',
+        buildingName: 'Passenger Transit Concourse',
+        zone: 'East Ward',
+        address: 'Platform 1 Circulating Area, Main Junction',
+        location: { lat: 17.0050, lng: 81.7820 },
+        blocks: [
+          { blockName: 'North Wing Bio-Toilets', type: 'Male', stallsCount: 4, urinalsCount: 4 },
+          { blockName: 'South Wing Bio-Toilets', type: 'Female', stallsCount: 4, urinalsCount: 0 },
+          { blockName: 'Accessible Divyang Unit', type: 'Accessible', stallsCount: 2, urinalsCount: 0 },
+        ],
+        totalStallsCount: 14,
+        status: { availability: 'AVAILABLE', cleanliness: 'EXCELLENT', lastCleanedAt: new Date(Date.now() - 40 * 60000) },
+        telemetry: { waterLevel: 92, odorLevelPpm: 11, isOccupied: false, footfallCountToday: 525, soapLevel: 86, paperLevel: 82, sensorOnline: true },
+        ratings: { average: 4.7, count: 112 },
+      },
+      {
+        code: 'TOILET-106',
+        name: 'Morampudi RTC Terminal Sanitation Center',
+        buildingName: 'Intercity Bus Terminus Concourse',
+        zone: 'South Ward',
+        address: 'RTC Bus Station Complex, Morampudi Junction',
+        location: { lat: 16.9850, lng: 81.8020 },
+        blocks: [
+          { blockName: 'Concourse Male Wing', type: 'Male', stallsCount: 6, urinalsCount: 8 },
+          { blockName: 'Concourse Female Wing', type: 'Female', stallsCount: 6, urinalsCount: 0 },
+          { blockName: 'Baby Care & Accessible Unit', type: 'Accessible', stallsCount: 2, urinalsCount: 0 },
+        ],
+        totalStallsCount: 22,
+        status: { availability: 'AVAILABLE', cleanliness: 'NEEDS_ATTENTION', lastCleanedAt: new Date(Date.now() - 190 * 60000) },
+        telemetry: { waterLevel: 48, odorLevelPpm: 36, isOccupied: true, footfallCountToday: 480, soapLevel: 38, paperLevel: 34, sensorOnline: true },
+        ratings: { average: 3.9, count: 77 },
+      },
+    ];
+
+    const upserted = [];
+    for (const hub of sampleHubs) {
+      const qrCodeData = await generateQR(hub.code);
+      const doc = await Facility.findOneAndUpdate(
+        { code: hub.code },
+        {
+          ...hub,
+          qrCodeData,
+          features: { accessible: true, babyCare: true, sanitaryVending: true, touchlessSensors: true },
+          operatingHours: '24/7',
+          assignedLead: leadUser
+            ? { userId: leadUser._id, name: leadUser.name, email: leadUser.email }
+            : { name: 'Unassigned Municipal Lead', email: '' },
+          assignedWorker: workerUser
+            ? { userId: workerUser._id, name: workerUser.name, phone: workerUser.phone || '' }
+            : { name: 'Unassigned Field Worker', phone: '' },
+          assignedStaff: workerUser
+            ? { staffId: workerUser._id.toString(), name: workerUser.name, phone: workerUser.phone || '' }
+            : { staffId: '', name: 'Unassigned', phone: '' },
+        },
+        { upsert: true, new: true }
+      );
+      upserted.push(doc);
+    }
+
+    if (leadUser) {
+      const allIds = (await Facility.find({}, '_id')).map((f) => f._id);
+      leadUser.allottedFacilities = allIds;
+      await leadUser.save();
+    }
+    if (workerUser) {
+      const allIds = (await Facility.find({}, '_id')).map((f) => f._id);
+      workerUser.allottedFacilities = allIds;
+      await workerUser.save();
+    }
+
+    if (io) {
+      upserted.forEach((f) => io.emit('facility:updated', f));
+    }
+
+    res.status(201).json({
+      success: true,
+      message: `Synchronized ${upserted.length} Smart Sanitation Hubs into MongoDB Atlas.`,
+      count: upserted.length,
+      data: upserted,
+    });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+};
+
 module.exports = {
   getFacilities,
   getFacility,
@@ -269,6 +439,7 @@ module.exports = {
   updateFacility,
   updateStaffStatus,
   deleteFacility,
+  seedSmartNetwork,
   generateQR,
 };
 

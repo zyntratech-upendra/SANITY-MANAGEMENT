@@ -132,9 +132,18 @@ export default function ToiletMap({
     const handleResize = () => map.invalidateSize();
     window.addEventListener('resize', handleResize);
 
+    let resizeObserver;
+    if (typeof ResizeObserver !== 'undefined' && mapContainerRef.current) {
+      resizeObserver = new ResizeObserver(() => {
+        map.invalidateSize();
+      });
+      resizeObserver.observe(mapContainerRef.current);
+    }
+
     return () => {
       clearTimeout(timer);
       window.removeEventListener('resize', handleResize);
+      if (resizeObserver) resizeObserver.disconnect();
       map.remove();
       mapInstanceRef.current = null;
     };
@@ -356,26 +365,37 @@ export default function ToiletMap({
     }
   };
 
-  const zones = ['ALL', 'Central Ward', 'North Ward', 'South Ward', 'East Ward'];
+  const zones = [
+    'ALL',
+    ...Array.from(
+      new Set([
+        'Central Ward',
+        'North Ward',
+        'South Ward',
+        'East Ward',
+        ...facilities.map((f) => f.zone).filter(Boolean),
+      ])
+    ),
+  ];
 
   return (
     <div
-      className={`bg-white rounded-2xl border border-slate-200/90 p-4 shadow-sm transition-all ${
-        isFullscreen ? 'fixed inset-4 z-50 overflow-hidden shadow-2xl' : 'mb-6'
+      className={`bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 p-3.5 sm:p-4 shadow-sm transition-all ${
+        isFullscreen ? 'fixed inset-2 sm:inset-4 z-[1300] overflow-hidden shadow-2xl flex flex-col' : 'mb-4 sm:mb-6 relative z-0'
       }`}
     >
       {/* Top Filter and Search Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
-        <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center border border-emerald-200">
+      <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3 mb-3 shrink-0">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center border border-emerald-200 shrink-0">
             <MapPin className="w-4 h-4" />
           </div>
-          <div>
-            <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-              City-Wide Public Toilet GIS Map
+          <div className="min-w-0">
+            <h2 className="text-sm sm:text-base font-bold text-slate-900 flex flex-wrap items-center gap-1.5">
+              <span>City-Wide Public Toilet GIS Map</span>
               <span className="text-xs font-semibold text-slate-500">({facilities.length} Live Pins)</span>
             </h2>
-            <p className="text-xs text-slate-500">
+            <p className="text-[11px] sm:text-xs text-slate-500 truncate">
               Interactive sanitation GPS map with live status, sensor telemetry, and dispatch triggers
             </p>
           </div>
@@ -384,14 +404,14 @@ export default function ToiletMap({
         {/* Filter & Control Bar */}
         <div className="flex flex-wrap items-center gap-2">
           {/* Search */}
-          <div className="relative">
-            <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
+          <div className="relative flex-1 sm:flex-initial min-w-[140px]">
+            <Search className="w-3.5 h-3.5 text-slate-400 absolute start-2.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
-              placeholder="Search facility name or ID..."
+              placeholder="Search facility..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="bg-slate-50 text-slate-800 text-xs pl-8 pr-3 py-1.5 rounded-lg border border-slate-300 focus:outline-none focus:border-emerald-500 w-44 md:w-52"
+              className="w-full sm:w-44 bg-slate-50 text-slate-800 text-xs ps-8 pe-3 py-1.5 rounded-lg border border-slate-300 focus:outline-none focus:border-emerald-500"
             />
           </div>
 
@@ -452,49 +472,53 @@ export default function ToiletMap({
             </button>
           </div>
 
-          {/* Locate My Location */}
-          <button
-            onClick={handleLocateMe}
-            className="p-1.5 bg-slate-100 hover:bg-slate-200 text-blue-600 rounded-lg border border-slate-200 transition-all cursor-pointer"
-            title="Locate My GPS Position"
-          >
-            <LocateFixed className={`w-4 h-4 ${locating ? 'animate-spin' : ''}`} />
-          </button>
+          <div className="flex items-center gap-1.5">
+            {/* Locate My Location */}
+            <button
+              onClick={handleLocateMe}
+              className="p-1.5 bg-slate-100 hover:bg-slate-200 text-blue-600 rounded-lg border border-slate-200 transition-all cursor-pointer"
+              title="Locate My GPS Position"
+            >
+              <LocateFixed className={`w-4 h-4 ${locating ? 'animate-spin' : ''}`} />
+            </button>
 
-          {/* Recenter / Fit All */}
-          <button
-            onClick={handleRecenter}
-            className="p-1.5 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-lg border border-slate-200 transition-all cursor-pointer"
-            title="Fit All Facilities"
-          >
-            <RotateCcw className="w-4 h-4" />
-          </button>
+            {/* Recenter / Fit All */}
+            <button
+              onClick={handleRecenter}
+              className="p-1.5 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-lg border border-slate-200 transition-all cursor-pointer"
+              title="Fit All Facilities"
+            >
+              <RotateCcw className="w-4 h-4" />
+            </button>
 
-          {/* Fullscreen Toggle */}
-          <button
-            onClick={() => {
-              setIsFullscreen(!isFullscreen);
-              setTimeout(() => {
-                mapInstanceRef.current?.invalidateSize();
-              }, 200);
-            }}
-            className="p-1.5 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-lg border border-slate-200 transition-all cursor-pointer"
-            title={isFullscreen ? 'Exit Fullscreen' : 'Expand Map'}
-          >
-            {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
-          </button>
+            {/* Fullscreen Toggle */}
+            <button
+              onClick={() => {
+                setIsFullscreen(!isFullscreen);
+                setTimeout(() => {
+                  mapInstanceRef.current?.invalidateSize();
+                }, 200);
+              }}
+              className="p-1.5 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-lg border border-slate-200 transition-all cursor-pointer"
+              title={isFullscreen ? 'Exit Fullscreen' : 'Expand Map'}
+            >
+              {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
+            </button>
+          </div>
         </div>
       </div>
 
       {/* Map Canvas */}
       <div
-        style={{ height: isFullscreen ? 'calc(100% - 60px)' : height }}
-        className="relative w-full rounded-xl overflow-hidden border border-slate-200"
+        style={isFullscreen ? { flex: 1 } : undefined}
+        className={`relative isolate z-0 w-full rounded-xl overflow-hidden border border-slate-200 ${
+          isFullscreen ? 'min-h-[300px]' : 'h-[380px] sm:h-[480px] lg:h-[600px]'
+        }`}
       >
         <div ref={mapContainerRef} className="w-full h-full" />
 
         {/* Light Legend Overlay */}
-        <div className="absolute bottom-3 left-3 z-[1000] bg-white/95 backdrop-blur-md px-3 py-2 rounded-xl border border-slate-200 shadow-md text-[11px] font-medium flex flex-wrap items-center gap-3">
+        <div className="absolute bottom-2.5 left-2.5 right-2.5 sm:right-auto z-[1000] bg-white/95 backdrop-blur-md px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl border border-slate-200 shadow-md text-[10px] sm:text-[11px] font-medium flex flex-wrap items-center gap-2.5 sm:gap-3">
           <div className="flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
             <span className="text-slate-700">Available</span>

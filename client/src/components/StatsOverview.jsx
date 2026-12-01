@@ -8,7 +8,13 @@ import {
   Flame,
 } from 'lucide-react';
 
-export default function StatsOverview({ facilities = [], complaints = [], tasks = [], staffList = [] }) {
+export default function StatsOverview({
+  facilities = [],
+  complaints = [],
+  tasks = [],
+  staffList = [],
+  onCardClick,
+}) {
   const total = facilities.length;
   const available = facilities.filter((f) => f.status?.availability === 'AVAILABLE').length;
   const occupied = facilities.filter((f) => f.status?.availability === 'OCCUPIED').length;
@@ -91,31 +97,34 @@ export default function StatsOverview({ facilities = [], complaints = [], tasks 
   ];
 
   return (
-    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 mb-6">
+    <div className="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3 mb-4 sm:mb-6">
       {stats.map((stat, idx) => {
         const Icon = stat.icon;
         return (
           <div
             key={idx}
-            className="relative overflow-hidden bg-white rounded-2xl p-4 border border-slate-200/90 hover:border-slate-300 transition-all shadow-sm hover:shadow group"
+            onClick={() => onCardClick && onCardClick(stat.title, idx)}
+            className={`relative overflow-hidden bg-white rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 hover:border-emerald-300 transition-all shadow-sm hover:shadow group ${
+              onCardClick ? 'cursor-pointer' : ''
+            }`}
           >
             {/* Top accent line */}
             <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${stat.color}`}></div>
 
-            <div className="flex items-center justify-between mb-2">
+            <div className="flex flex-wrap items-center justify-between gap-1.5 mb-2">
               <div
-                className={`w-9 h-9 rounded-xl bg-gradient-to-br ${stat.color} flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition-transform`}
+                className={`w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br ${stat.color} flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition-transform shrink-0`}
               >
                 <Icon className="w-4 h-4" />
               </div>
-              <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border ${stat.badgeColor}`}>
+              <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border leading-tight ${stat.badgeColor}`}>
                 {stat.badge}
               </span>
             </div>
 
-            <div className="text-2xl font-black text-slate-900 tracking-tight">{stat.value}</div>
-            <div className="text-xs font-bold text-slate-700 truncate mt-0.5">{stat.title}</div>
-            <div className="text-[11px] text-slate-500 mt-0.5 truncate">{stat.subtext}</div>
+            <div className="notranslate text-xl sm:text-2xl font-black text-slate-900 tracking-tight" translate="no">{stat.value}</div>
+            <div className="text-xs font-bold text-slate-700 leading-snug mt-0.5 break-words">{stat.title}</div>
+            <div className="text-[11px] text-slate-500 mt-0.5 leading-snug break-words">{stat.subtext}</div>
           </div>
         );
       })}

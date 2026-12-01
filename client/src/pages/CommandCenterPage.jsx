@@ -38,20 +38,20 @@ export default function CommandCenterPage() {
       />
 
       {/* Live Operations Split Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
         {/* Complaints Preview Widget */}
-        <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between">
+        <div className="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm flex flex-col justify-between">
           <div>
-            <div className="flex items-center justify-between mb-3">
-              <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
-                Recent Citizen QR Complaints
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h3 className="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
+                <span className="w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0"></span>
+                <span>Recent Citizen QR Complaints</span>
               </h3>
               <button
                 onClick={() => navigate('/complaints')}
                 className="text-xs text-emerald-700 hover:text-emerald-800 font-bold cursor-pointer"
               >
-                View Grievance Dashboard ({complaints.length}) →
+                View Grievances ({complaints.length}) →
               </button>
             </div>
 
@@ -59,21 +59,21 @@ export default function CommandCenterPage() {
               {complaints.slice(0, 3).map((c) => (
                 <div
                   key={c._id}
-                  className="bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs flex items-center justify-between gap-3"
+                  className="bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs flex flex-col xs:flex-row xs:items-center justify-between gap-2 sm:gap-3"
                 >
-                  <div className="space-y-0.5">
-                    <div className="flex items-center gap-2">
-                      <span className="font-mono font-bold text-amber-800 bg-amber-100 px-1.5 py-0.5 rounded border border-amber-200">
+                  <div className="space-y-0.5 min-w-0">
+                    <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                      <span className="notranslate font-mono font-bold text-amber-800 bg-amber-100 px-1.5 py-0.5 rounded border border-amber-200 shrink-0" translate="no">
                         {c.ticketId}
                       </span>
-                      <span className="text-slate-900 font-bold">{c.facilityName}</span>
+                      <span className="text-slate-900 font-bold truncate">{c.facilityName}</span>
                     </div>
-                    <div className="text-slate-500 text-[11px]">
+                    <div className="text-slate-500 text-[11px] truncate">
                       Rating: ★{c.rating}/5 • {c.issues?.slice(0, 2).join(', ').replace(/_/g, ' ') || 'Inspection'}
                     </div>
                   </div>
                   <span
-                    className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
+                    className={`text-[10px] font-bold px-2 py-0.5 rounded-full border self-start xs:self-center shrink-0 ${
                       c.status === 'RESOLVED'
                         ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
                         : 'bg-red-50 text-red-700 border-red-200 animate-pulse'
@@ -100,18 +100,18 @@ export default function CommandCenterPage() {
         </div>
 
         {/* Maintenance Tasks Preview Widget */}
-        <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between">
+        <div className="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm flex flex-col justify-between">
           <div>
-            <div className="flex items-center justify-between mb-3">
-              <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
-                Active Sanitation Tasks & Cleaning SLAs
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h3 className="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
+                <span className="w-2.5 h-2.5 rounded-full bg-emerald-600 shrink-0"></span>
+                <span>Active Sanitation Tasks & Cleaning SLAs</span>
               </h3>
               <button
                 onClick={() => navigate('/staff')}
                 className="text-xs text-emerald-700 hover:text-emerald-800 font-bold cursor-pointer"
               >
-                View Staff & Tasks Dashboard ({tasks.length}) →
+                View Staff & Tasks ({tasks.length}) →
               </button>
             </div>
 
@@ -119,16 +119,16 @@ export default function CommandCenterPage() {
               {tasks.slice(0, 3).map((t) => (
                 <div
                   key={t._id}
-                  className="bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs flex items-center justify-between gap-3"
+                  className="bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs flex flex-col xs:flex-row xs:items-center justify-between gap-2 sm:gap-3"
                 >
-                  <div className="space-y-0.5">
-                    <div className="flex items-center gap-2">
-                      <span className="font-mono font-bold text-emerald-800 bg-emerald-100 px-1.5 py-0.5 rounded border border-emerald-200">
+                  <div className="space-y-0.5 min-w-0 flex-1">
+                    <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+                      <span className="notranslate font-mono font-bold text-emerald-800 bg-emerald-100 px-1.5 py-0.5 rounded border border-emerald-200 shrink-0" translate="no">
                         {t.taskId}
                       </span>
-                      <span className="text-slate-900 font-bold truncate max-w-[200px]">{t.title}</span>
+                      <span className="text-slate-900 font-bold truncate">{t.title}</span>
                     </div>
-                    <div className="text-slate-500 text-[11px]">
+                    <div className="text-slate-500 text-[11px] truncate">
                       Staff: {t.assignedStaff?.name || 'Unassigned'} • Status: {t.status}
                     </div>
                   </div>
@@ -136,7 +136,7 @@ export default function CommandCenterPage() {
                   {t.status === 'PENDING' && (
                     <button
                       onClick={() => startTask(t._id, t.assignedStaff?.name)}
-                      className="bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-bold py-1 px-2.5 rounded-lg transition-all cursor-pointer shadow-xs"
+                      className="bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-bold py-1.5 px-3 rounded-lg transition-all cursor-pointer shadow-xs shrink-0 self-start xs:self-center"
                     >
                       Start Timer
                     </button>
@@ -144,13 +144,13 @@ export default function CommandCenterPage() {
                   {t.status === 'IN_PROGRESS' && (
                     <button
                       onClick={() => completeTask(t._id)}
-                      className="bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold py-1 px-2.5 rounded-lg transition-all cursor-pointer shadow-xs"
+                      className="bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold py-1.5 px-3 rounded-lg transition-all cursor-pointer shadow-xs shrink-0 self-start xs:self-center"
                     >
                       Verify Clean
                     </button>
                   )}
                   {t.status === 'COMPLETED' && (
-                    <span className="text-[10px] font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+                    <span className="text-[10px] font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 shrink-0 self-start xs:self-center">
                       {t.durationMinutes}m duration
                     </span>
                   )}

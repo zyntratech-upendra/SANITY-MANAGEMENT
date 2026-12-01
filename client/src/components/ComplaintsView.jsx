@@ -74,39 +74,41 @@ export default function ComplaintsView({ complaints = [], onResolveComplaint }) 
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="flex flex-wrap items-center gap-3 bg-white p-3 rounded-2xl border border-slate-200 shadow-sm">
-        <div className="relative flex-1 min-w-[200px]">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+      <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 bg-white p-3 rounded-2xl border border-slate-200 shadow-sm">
+        <div className="relative flex-1 min-w-0 sm:min-w-[200px]">
+          <Search className="w-4 h-4 text-slate-400 absolute start-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
-            placeholder="Search by Ticket ID (e.g. TKT-10824) or Toilet Name..."
+            placeholder="Search by Ticket ID or Toilet Name..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full bg-slate-50 text-slate-800 text-xs pl-9 pr-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-amber-500"
+            className="w-full bg-slate-50 text-slate-800 text-xs ps-9 pe-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-amber-500"
           />
         </div>
 
-        <select
-          value={statusFilter}
-          onChange={(e) => setStatusFilter(e.target.value)}
-          className="bg-slate-50 text-slate-700 text-xs px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-amber-500 font-medium"
-        >
-          <option value="ALL">All Statuses</option>
-          <option value="ASSIGNED">Assigned / Open</option>
-          <option value="IN_PROGRESS">In Progress</option>
-          <option value="RESOLVED">Resolved Only</option>
-        </select>
+        <div className="grid grid-cols-2 sm:flex gap-2">
+          <select
+            value={statusFilter}
+            onChange={(e) => setStatusFilter(e.target.value)}
+            className="w-full sm:w-auto bg-slate-50 text-slate-700 text-xs px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-amber-500 font-medium cursor-pointer"
+          >
+            <option value="ALL">All Statuses</option>
+            <option value="ASSIGNED">Assigned / Open</option>
+            <option value="IN_PROGRESS">In Progress</option>
+            <option value="RESOLVED">Resolved Only</option>
+          </select>
 
-        <select
-          value={priorityFilter}
-          onChange={(e) => setPriorityFilter(e.target.value)}
-          className="bg-slate-50 text-slate-700 text-xs px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-amber-500 font-medium"
-        >
-          <option value="ALL">All Priorities</option>
-          <option value="URGENT">Urgent Priority</option>
-          <option value="HIGH">High Priority</option>
-          <option value="MEDIUM">Medium Priority</option>
-        </select>
+          <select
+            value={priorityFilter}
+            onChange={(e) => setPriorityFilter(e.target.value)}
+            className="w-full sm:w-auto bg-slate-50 text-slate-700 text-xs px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-amber-500 font-medium cursor-pointer"
+          >
+            <option value="ALL">All Priorities</option>
+            <option value="URGENT">Urgent Priority</option>
+            <option value="HIGH">High Priority</option>
+            <option value="MEDIUM">Medium Priority</option>
+          </select>
+        </div>
       </div>
 
       {/* Complaints List Cards */}
@@ -115,9 +117,9 @@ export default function ComplaintsView({ complaints = [], onResolveComplaint }) 
           <div className="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200 text-center space-y-4 my-2 animate-in fade-in duration-300">
             <div className="flex items-center justify-center gap-4">
               <img
-                src="/illustrations/undraw_done.svg"
+                src="/illustrations/hero_smart_sanitation.jpg"
                 alt="No complaints"
-                className="h-28 sm:h-36 w-auto object-contain"
+                className="h-32 sm:h-40 w-auto rounded-2xl object-contain mix-blend-multiply"
               />
               <img
                 src="/illustrations/sanitation_cleaning.gif"
@@ -148,9 +150,9 @@ export default function ComplaintsView({ complaints = [], onResolveComplaint }) 
                   : 'border-slate-200 hover:border-slate-300'
               }`}
             >
-              <div className="flex flex-wrap items-start justify-between gap-3">
+              <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                 {/* Left Section */}
-                <div className="space-y-1.5 flex-1 min-w-[280px]">
+                <div className="space-y-1.5 flex-1 min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="font-mono text-xs font-bold px-2 py-0.5 rounded-md bg-slate-100 text-amber-800 border border-slate-200">
                       {item.ticketId}
@@ -248,7 +250,7 @@ export default function ComplaintsView({ complaints = [], onResolveComplaint }) 
 
       {/* Resolution Confirmation Modal */}
       {resolvingId && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4">
+        <div className="fixed inset-0 z-[1250] flex items-center justify-center bg-black/40 backdrop-blur-sm p-4">
           <div className="bg-white border border-slate-200 rounded-3xl max-w-md w-full p-6 shadow-xl">
             <h3 className="text-base font-bold text-slate-900 mb-1">Resolve Citizen Complaint</h3>
             <p className="text-xs text-slate-500 mb-4">

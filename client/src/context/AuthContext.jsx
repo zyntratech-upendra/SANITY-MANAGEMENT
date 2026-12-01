@@ -19,6 +19,13 @@ export const AuthProvider = ({ children }) => {
 
   const [loading, setLoading] = useState(true);
 
+  const logout = () => {
+    localStorage.removeItem('swachh_auth_token');
+    localStorage.removeItem('swachh_auth_user');
+    setToken(null);
+    setUser(null);
+  };
+
   // Sync session on mount
   useEffect(() => {
     const verifySession = async () => {
@@ -64,13 +71,6 @@ export const AuthProvider = ({ children }) => {
     throw new Error(res.message || 'Registration failed');
   };
 
-  const logout = () => {
-    localStorage.removeItem('swachh_auth_token');
-    localStorage.removeItem('swachh_auth_user');
-    setToken(null);
-    setUser(null);
-  };
-
   const refreshUser = async () => {
     if (!token) return;
     try {
@@ -84,10 +84,16 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-  // Quick 1-Click Role Login for Administrator
+  // Quick 1-Click Role Login
   const quickLoginAs = async (roleName) => {
     if (roleName === 'ADMIN') {
       return await login('admin@swachh.gov.in', 'admin123');
+    }
+    if (roleName === 'MUNICIPAL_LEAD') {
+      return await login('saipavan@gmail.com', 'lead123');
+    }
+    if (roleName === 'WORKER') {
+      return await login('worker@gmail.com', 'worker123');
     }
   };
 

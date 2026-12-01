@@ -130,17 +130,17 @@ export default function QrScannerModal({ isOpen, onClose, onScanSuccess }) {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-lg overflow-hidden flex flex-col">
+    <div className="fixed inset-0 z-[1250] flex items-center justify-center p-2.5 sm:p-4 bg-slate-900/70 backdrop-blur-sm animate-in fade-in duration-200 overflow-y-auto">
+      <div className="bg-white rounded-2xl sm:rounded-3xl shadow-2xl border border-slate-200 w-full max-w-lg max-h-[92vh] overflow-hidden flex flex-col">
         {/* Header */}
-        <div className="p-5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center shadow-xs">
-              <FaQrcode className="w-6 h-6" />
+        <div className="p-4 sm:p-5 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2 shrink-0">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center shadow-xs shrink-0">
+              <FaQrcode className="w-5 h-5 sm:w-6 sm:h-6" />
             </div>
-            <div>
-              <h3 className="font-extrabold text-slate-900 text-base">Scan Toilet Center QR Code</h3>
-              <p className="text-xs sm:text-sm text-slate-500 font-medium">Instant hygiene inspection & feedback placard</p>
+            <div className="min-w-0">
+              <h3 className="font-extrabold text-slate-900 text-sm sm:text-base truncate">Scan Toilet Center QR Code</h3>
+              <p className="text-[11px] sm:text-xs text-slate-500 font-medium truncate">Instant hygiene inspection & feedback placard</p>
             </div>
           </div>
           <button
@@ -148,7 +148,7 @@ export default function QrScannerModal({ isOpen, onClose, onScanSuccess }) {
               stopCamera();
               onClose();
             }}
-            className="p-2 rounded-xl text-slate-400 hover:text-slate-800 hover:bg-slate-200 transition-colors cursor-pointer"
+            className="p-2 rounded-xl text-slate-400 hover:text-slate-800 hover:bg-slate-200 transition-colors cursor-pointer shrink-0"
             aria-label="Close modal"
           >
             <FaXmark className="w-5 h-5" />
@@ -156,44 +156,44 @@ export default function QrScannerModal({ isOpen, onClose, onScanSuccess }) {
         </div>
 
         {/* Tab switchers */}
-        <div className="flex border-b border-slate-200 bg-slate-100 p-1.5 gap-1.5">
+        <div className="flex border-b border-slate-200 bg-slate-100 p-1.5 gap-1 shrink-0">
           <button
             type="button"
             onClick={() => setActiveTab('camera')}
-            className={`flex-1 py-2.5 text-xs sm:text-sm font-bold rounded-xl flex items-center justify-center gap-2 transition-all cursor-pointer ${
+            className={`flex-1 py-2 sm:py-2.5 px-1.5 text-[11px] sm:text-sm font-bold rounded-xl flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
               activeTab === 'camera'
                 ? 'bg-white text-emerald-800 shadow-sm'
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            <FaCamera className="w-4 h-4" /> <span>Live Camera</span>
+            <FaCamera className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" /> <span>Camera</span>
           </button>
           <button
             type="button"
             onClick={() => setActiveTab('upload')}
-            className={`flex-1 py-2.5 text-xs sm:text-sm font-bold rounded-xl flex items-center justify-center gap-2 transition-all cursor-pointer ${
+            className={`flex-1 py-2 sm:py-2.5 px-1.5 text-[11px] sm:text-sm font-bold rounded-xl flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
               activeTab === 'upload'
                 ? 'bg-white text-emerald-800 shadow-sm'
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            <FaUpload className="w-4 h-4" /> <span>Upload Photo</span>
+            <FaUpload className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" /> <span>Upload</span>
           </button>
           <button
             type="button"
             onClick={() => setActiveTab('manual')}
-            className={`flex-1 py-2.5 text-xs sm:text-sm font-bold rounded-xl flex items-center justify-center gap-2 transition-all cursor-pointer ${
+            className={`flex-1 py-2 sm:py-2.5 px-1.5 text-[11px] sm:text-sm font-bold rounded-xl flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
               activeTab === 'manual'
                 ? 'bg-white text-emerald-800 shadow-sm'
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            <FaQrcode className="w-4 h-4" /> <span>Enter Code</span>
+            <FaQrcode className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" /> <span>Code</span>
           </button>
         </div>
 
         {/* Body */}
-        <div className="p-6 flex flex-col items-center">
+        <div className="p-4 sm:p-6 flex flex-col items-center overflow-y-auto">
           {/* Isolated DOM node for offline file QR parsing */}
           <div id="qr-reader-file-temp" className="hidden" aria-hidden="true" />
 
