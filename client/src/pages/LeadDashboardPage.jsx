@@ -57,6 +57,7 @@ export default function LeadDashboardPage() {
     selectedFacility,
     setSelectedFacility,
     setQrModalFacility,
+    setLiveToast,
     loadData,
     quickClean,
     resolveComplaint,
@@ -242,10 +243,17 @@ export default function LeadDashboardPage() {
     try {
       const res = await api.createTask(payload);
       await loadData();
-      setStatusMessage({
-        type: 'success',
-        text: `Dispatched SLA task ${res?.data?.taskId || ''} to ward duty crew.`,
-      });
+      const msg = res?.duplicatePrevented
+        ? `Crew already dispatched (${res?.data?.taskId}) for ${payload.facilityCode}.`
+        : `Dispatched SLA task ${res?.data?.taskId || ''} to ward duty crew.`;
+      setStatusMessage({ type: 'success', text: msg });
+      if (setLiveToast) {
+        setLiveToast({
+          title: res?.duplicatePrevented ? 'Already Dispatched' : 'Crew Dispatched',
+          message: msg,
+          type: 'success',
+        });
+      }
     } catch (err) {
       setStatusMessage({ type: 'error', text: err.message || 'Task dispatch failed' });
     }

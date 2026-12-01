@@ -58,6 +58,21 @@ const createTask = async (req, res) => {
     const facility = await Facility.findOne({ code: facilityCode.toUpperCase() });
     if (!facility) return res.status(404).json({ success: false, message: 'Facility not found' });
 
+    // Prevent duplicate open tasks for the same facility & issue type
+    const existingOpen = await Task.findOne({
+      facilityId: facility._id,
+      type,
+      status: { $in: ['PENDING', 'IN_PROGRESS'] },
+    });
+    if (existingOpen) {
+      return res.status(200).json({
+        success: true,
+        duplicatePrevented: true,
+        message: `Crew already dispatched (${existingOpen.taskId}) for ${facility.code}.`,
+        data: existingOpen,
+      });
+    }
+
     const taskId = `TSK-${Math.floor(1000 + Math.random() * 9000)}`;
 
     const defaultChecklist =
@@ -80,6 +95,8 @@ const createTask = async (req, res) => {
       priority,
       status: 'PENDING',
       source: 'MANUAL_DISPATCH',
+      assignedWorker: facility.assignedWorker,
+      assignedLead: facility.assignedLead,
       assignedStaff: assignedStaff || facility.assignedStaff,
       checklist: defaultChecklist,
       notes,

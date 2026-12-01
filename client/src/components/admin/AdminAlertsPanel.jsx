@@ -154,80 +154,112 @@ export default function AdminAlertsPanel({
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              {iotAlerts.map((alert) => (
-                <div
-                  key={alert.id}
-                  className="p-4 rounded-2xl border border-rose-200 bg-gradient-to-br from-rose-50/70 to-white flex flex-col justify-between gap-3 shadow-xs"
-                >
-                  <div className="space-y-1.5">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="notranslate font-mono text-[11px] font-black px-2 py-0.5 rounded bg-slate-900 text-white" translate="no">
-                        {alert.facility.code}
-                      </span>
-                      <span
-                        className={`text-[10px] font-black px-2 py-0.5 rounded-full border ${
-                          alert.severity === 'URGENT'
-                            ? 'bg-rose-100 text-rose-800 border-rose-300'
-                            : 'bg-amber-100 text-amber-800 border-amber-300'
-                        }`}
-                      >
-                        {alert.severity}
-                      </span>
+              {iotAlerts.map((alert) => {
+                const existingTask = activeTasks.find(
+                  (t) =>
+                    (t.facilityCode === alert.facility.code || t.facilityId === alert.facility._id) &&
+                    t.type === alert.category
+                );
+                const isBusy = busyId === alert.id;
+
+                return (
+                  <div
+                    key={alert.id}
+                    className={`p-4 rounded-2xl border flex flex-col justify-between gap-3 shadow-xs transition-colors ${
+                      existingTask
+                        ? 'border-indigo-200 bg-gradient-to-br from-indigo-50/40 to-white'
+                        : 'border-rose-200 bg-gradient-to-br from-rose-50/70 to-white'
+                    }`}
+                  >
+                    <div className="space-y-1.5">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="notranslate font-mono text-[11px] font-black px-2 py-0.5 rounded bg-slate-900 text-white" translate="no">
+                          {alert.facility.code}
+                        </span>
+                        <div className="flex items-center gap-1.5">
+                          {existingTask && (
+                            <span className="notranslate text-[10px] font-black px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 border border-indigo-200" translate="no">
+                              {existingTask.taskId} • {existingTask.status}
+                            </span>
+                          )}
+                          <span
+                            className={`text-[10px] font-black px-2 py-0.5 rounded-full border ${
+                              alert.severity === 'URGENT'
+                                ? 'bg-rose-100 text-rose-800 border-rose-300'
+                                : 'bg-amber-100 text-amber-800 border-amber-300'
+                            }`}
+                          >
+                            {alert.severity}
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className="text-sm font-black text-slate-900">{alert.facility.name}</div>
+                      <div className="text-xs font-bold text-rose-700 flex items-center gap-1.5">
+                        {alert.category === 'PLUMBING_WATER' ? (
+                          <Droplets className="w-3.5 h-3.5 shrink-0" />
+                        ) : alert.category === 'CLEANING' ? (
+                          <Wind className="w-3.5 h-3.5 shrink-0" />
+                        ) : (
+                          <Sparkles className="w-3.5 h-3.5 shrink-0" />
+                        )}
+                        <span>{alert.title}</span>
+                      </div>
+                      <p className="text-[11px] text-slate-600">{alert.detail}</p>
                     </div>
 
-                    <div className="text-sm font-black text-slate-900">{alert.facility.name}</div>
-                    <div className="text-xs font-bold text-rose-700 flex items-center gap-1.5">
-                      {alert.category === 'PLUMBING_WATER' ? (
-                        <Droplets className="w-3.5 h-3.5 shrink-0" />
-                      ) : alert.category === 'CLEANING' ? (
-                        <Wind className="w-3.5 h-3.5 shrink-0" />
+                    <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-200/70">
+                      {existingTask ? (
+                        <button
+                          type="button"
+                          disabled
+                          className="px-3 py-1.5 bg-indigo-50 text-indigo-800 border border-indigo-200 text-[11px] font-bold rounded-xl flex items-center gap-1 cursor-not-allowed"
+                        >
+                          <CheckCircle2 className="w-3.5 h-3.5 text-indigo-600" />
+                          <span>Dispatched (<span className="notranslate" translate="no">{existingTask.taskId}</span>)</span>
+                        </button>
                       ) : (
-                        <Sparkles className="w-3.5 h-3.5 shrink-0" />
+                        <button
+                          type="button"
+                          disabled={isBusy}
+                          onClick={() =>
+                            handleAction(alert.id, () =>
+                              onDispatchTask({
+                                facilityCode: alert.facility.code,
+                                title: `[Directorate Dispatch] ${alert.title}`,
+                                type: alert.category,
+                                priority: alert.severity === 'URGENT' ? 'URGENT' : 'HIGH',
+                                notes: `Dispatched from Alerts Console for ${alert.facility.name}.`,
+                              })
+                            )
+                          }
+                          className="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 disabled:opacity-50 text-white text-[11px] font-bold rounded-xl flex items-center gap-1 cursor-pointer transition-colors"
+                        >
+                          <Send className="w-3 h-3" />
+                          <span>{isBusy ? 'Dispatching...' : 'Dispatch Crew'}</span>
+                        </button>
                       )}
-                      <span>{alert.title}</span>
+
+                      <button
+                        type="button"
+                        disabled={isBusy}
+                        onClick={() => handleAction(alert.id, () => onRestoreTelemetry(alert.facility._id))}
+                        className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white text-[11px] font-bold rounded-xl flex items-center gap-1 cursor-pointer transition-colors"
+                      >
+                        <Wrench className="w-3 h-3" /> Restore Nominal
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => onFocusMap(alert.facility)}
+                        className="px-2.5 py-1.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-[11px] font-bold rounded-xl flex items-center gap-1 cursor-pointer transition-colors ms-auto"
+                      >
+                        <MapPin className="w-3 h-3 text-emerald-600" /> Map
+                      </button>
                     </div>
-                    <p className="text-[11px] text-slate-600">{alert.detail}</p>
                   </div>
-
-                  <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-rose-100">
-                    <button
-                      type="button"
-                      disabled={busyId === alert.id}
-                      onClick={() =>
-                        handleAction(alert.id, () =>
-                          onDispatchTask({
-                            facilityCode: alert.facility.code,
-                            title: `[Directorate Dispatch] ${alert.title}`,
-                            type: alert.category,
-                            priority: alert.severity === 'URGENT' ? 'URGENT' : 'HIGH',
-                            notes: `Dispatched from Admin Alerts Console for ${alert.facility.name}.`,
-                          })
-                        )
-                      }
-                      className="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold rounded-xl flex items-center gap-1 cursor-pointer transition-colors"
-                    >
-                      <Send className="w-3 h-3" /> Dispatch Crew
-                    </button>
-
-                    <button
-                      type="button"
-                      disabled={busyId === alert.id}
-                      onClick={() => handleAction(alert.id, () => onRestoreTelemetry(alert.facility._id))}
-                      className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold rounded-xl flex items-center gap-1 cursor-pointer transition-colors"
-                    >
-                      <Wrench className="w-3 h-3" /> Restore Nominal
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => onFocusMap(alert.facility)}
-                      className="px-2.5 py-1.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-[11px] font-bold rounded-xl flex items-center gap-1 cursor-pointer transition-colors ms-auto"
-                    >
-                      <MapPin className="w-3 h-3 text-emerald-600" /> Map
-                    </button>
-                  </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           )}
         </div>
@@ -249,7 +281,7 @@ export default function AdminAlertsPanel({
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              {tasks.slice(0, 8).map((t) => (
+              {[...activeTasks, ...tasks.filter((t) => t.status === 'COMPLETED')].slice(0, 10).map((t) => (
                 <div
                   key={t._id}
                   className="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-white transition-all flex flex-col justify-between gap-2.5"

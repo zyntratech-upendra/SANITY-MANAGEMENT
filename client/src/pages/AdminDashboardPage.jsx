@@ -53,6 +53,7 @@ export default function AdminDashboardPage() {
     selectedFacility,
     setSelectedFacility,
     setQrModalFacility,
+    setLiveToast,
     loadData,
     deleteFacility,
     quickClean,
@@ -199,10 +200,17 @@ export default function AdminDashboardPage() {
     try {
       const res = await api.createTask(payload);
       await loadData();
-      setStatusMessage({
-        type: 'success',
-        text: `Maintenance task ${res?.data?.taskId || ''} dispatched to MongoDB queue.`,
-      });
+      const msg = res?.duplicatePrevented
+        ? `Crew already dispatched (${res?.data?.taskId}) for ${payload.facilityCode}.`
+        : `Maintenance task ${res?.data?.taskId || ''} dispatched to duty crew.`;
+      setStatusMessage({ type: 'success', text: msg });
+      if (setLiveToast) {
+        setLiveToast({
+          title: res?.duplicatePrevented ? 'Already Dispatched' : 'Crew Dispatched',
+          message: msg,
+          type: 'success',
+        });
+      }
     } catch (err) {
       setStatusMessage({ type: 'error', text: err.message || 'Task dispatch failed' });
     }
