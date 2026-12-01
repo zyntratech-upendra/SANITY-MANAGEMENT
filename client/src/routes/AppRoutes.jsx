@@ -76,7 +76,8 @@ export default function AppRoutes() {
       <Route path="/complaints" element={<ComplaintsPage />} />
       <Route path="/staff" element={<StaffTasksPage />} />
       <Route path="/iot" element={<IoTSimulatorPage />} />
-      <Route path="/kiosk" element={<VisitorKioskPage />} />
+      <Route path="/feedback" element={<VisitorKioskPage />} />
+      <Route path="/kiosk" element={<Navigate to="/feedback" replace />} />
       <Route path="/report/:code" element={<VisitorKioskPage />} />
       <Route path="/staff-duty" element={<StaffDutyPage />} />
 

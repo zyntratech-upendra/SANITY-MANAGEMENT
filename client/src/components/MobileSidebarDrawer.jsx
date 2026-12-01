@@ -42,8 +42,8 @@ export default function MobileSidebarDrawer({ isOpen, onClose }) {
       return [
         { path: '/portal', label: 'Access Portals Gateway', icon: FaBuildingColumns },
         { path: '/map', label: 'Public GIS Restroom Map', icon: FaMapLocationDot },
-        { path: '/kiosk', label: 'Scan Placard QR Code', icon: FaQrcode },
-        { path: '/citizen', label: 'Citizen Grievance Hub', icon: FaClipboardList },
+        { path: '/feedback', label: 'Instant Toilet Feedback', icon: FaQrcode },
+        { path: '/citizen', label: 'Citizen Portal', icon: FaClipboardList },
       ];
     }
 
@@ -81,7 +81,6 @@ export default function MobileSidebarDrawer({ isOpen, onClose }) {
           { path: '/citizen/nearby', label: 'Nearby Restrooms Finder', icon: FaLocationCrosshairs },
           { path: '/citizen/map', label: 'Live Restrooms GIS Map', icon: FaMapLocationDot },
           { path: '/citizen/tickets', label: 'My Submitted Reports', icon: FaClipboardList },
-          { path: '/kiosk', label: 'Quick QR Placard Scanner', icon: FaQrcode },
         ];
       default:
         return [

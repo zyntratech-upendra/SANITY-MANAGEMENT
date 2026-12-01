@@ -12,7 +12,7 @@ export default function VisitorKioskPage() {
     <VisitorReportPortal
       facilities={facilities}
       initialFacilityCode={code?.toUpperCase() || ''}
-      onBack={() => navigate('/command')}
+      onBack={() => navigate('/portal')}
       onSubmitSuccess={submitCitizenComplaint}
     />
   );

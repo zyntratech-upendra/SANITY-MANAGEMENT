@@ -18,7 +18,7 @@ export default function PublicNavbar({ onToggleMobile }) {
   const links = [
     { path: '/portal', label: 'Access Portals', icon: FaBuildingColumns },
     { path: '/map', label: 'Public GIS Map', icon: FaMapLocationDot },
-    { path: '/kiosk', label: 'Scan Placard QR', icon: FaQrcode },
+    { path: '/feedback', label: 'Quick Feedback', icon: FaQrcode },
   ];
 
   return (

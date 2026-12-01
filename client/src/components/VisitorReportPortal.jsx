@@ -261,15 +261,15 @@ export default function VisitorReportPortal({
           </div>
 
           {/* Facility Selector Dropdown */}
-          <div className="mt-4 bg-white/10 backdrop-blur-md p-3 rounded-2xl border border-white/20 flex flex-wrap items-center justify-between gap-3 text-white">
-            <div className="flex items-center gap-2">
+          <div className="mt-4 bg-white/10 backdrop-blur-md p-3 rounded-2xl border border-white/20 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-white">
+            <div className="flex items-center gap-2 shrink-0">
               <Building2 className="w-4 h-4 text-emerald-300" />
               <span className="text-xs font-semibold text-slate-100">Current Facility:</span>
             </div>
             <select
               value={selectedCode}
               onChange={(e) => setSelectedCode(e.target.value)}
-              className="bg-white text-slate-800 text-xs px-3 py-1.5 rounded-xl border border-white/40 font-semibold focus:outline-none cursor-pointer"
+              className="w-full sm:w-auto sm:max-w-[320px] min-w-0 truncate bg-white text-slate-800 text-xs px-3 py-2 rounded-xl border border-white/40 font-semibold focus:outline-none cursor-pointer"
             >
               {facilities.map((f) => (
                 <option key={f.code} value={f.code}>

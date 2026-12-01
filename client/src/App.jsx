@@ -255,9 +255,9 @@ function AppLayout() {
                   </Link>
                 </li>
                 <li>
-                  <Link to="/kiosk" className="text-slate-400 hover:text-emerald-400 transition-colors flex items-center gap-2">
+                  <Link to="/feedback" className="text-slate-400 hover:text-emerald-400 transition-colors flex items-center gap-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500/60" />
-                    Scan Placard QR Code
+                    Quick Toilet Feedback
                   </Link>
                 </li>
                 <li>

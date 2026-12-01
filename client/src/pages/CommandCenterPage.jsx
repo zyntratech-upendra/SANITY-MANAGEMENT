@@ -92,10 +92,10 @@ export default function CommandCenterPage() {
           </div>
 
           <button
-            onClick={() => navigate('/kiosk')}
+            onClick={() => navigate('/feedback')}
             className="mt-4 w-full bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold py-2.5 px-3 rounded-xl border border-slate-200 transition-all text-center cursor-pointer"
           >
-            Launch Citizen QR Feedback Kiosk →
+            Open Instant Feedback Portal →
           </button>
         </div>
 

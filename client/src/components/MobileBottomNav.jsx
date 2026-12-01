@@ -72,7 +72,6 @@ export default function MobileBottomNav() {
               { path: '/citizen/nearby', label: 'Nearby', icon: FaLocationCrosshairs },
               { path: '/citizen/map', label: 'GIS Map', icon: FaMapLocationDot },
               { path: '/citizen/tickets', label: 'My Reports', icon: FaClipboardList },
-              { path: '/kiosk', label: 'Kiosk', icon: FaQrcode },
             ],
           };
         default:
@@ -102,7 +101,7 @@ export default function MobileBottomNav() {
       items: [
         { path: '/portal', label: 'Portals', icon: FaBuildingColumns },
         { path: '/map', label: 'GIS Map', icon: FaMapLocationDot },
-        { path: '/kiosk', label: 'Scan QR', icon: FaQrcode },
+        { path: '/feedback', label: 'Feedback', icon: FaQrcode },
         { path: '/citizen', label: 'Citizen', icon: FaClipboardList },
       ],
     };

@@ -22,7 +22,6 @@ export default function CitizenNavbar({ onToggleMobile }) {
     { path: '/citizen/nearby', label: 'Nearby Toilets', shortLabel: 'Nearby', icon: FaLocationCrosshairs },
     { path: '/citizen/map', label: 'Live GIS Map', shortLabel: 'GIS Map', icon: FaMapLocationDot },
     { path: '/citizen/tickets', label: 'My Reports', shortLabel: 'Reports', icon: FaClipboardList },
-    { path: '/kiosk', label: 'QR Kiosk', shortLabel: 'Kiosk', icon: FaMobileScreenButton },
   ];
 
   return (
